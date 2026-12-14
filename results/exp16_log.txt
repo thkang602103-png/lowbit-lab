@@ -1,0 +1,50 @@
+
+=== acc4_det (acc=4bit, r_stoch=False) ===
+step   250 | train 2.3947 | eval 2.4183
+step   500 | train 2.0618 | eval 2.1493
+step   750 | train 1.9189 | eval 2.0460
+step  1000 | train 1.8352 | eval 1.9672
+step  1250 | train 1.7975 | eval 1.9250
+step  1500 | train 1.7585 | eval 1.8905
+step  1750 | train 1.7222 | eval 1.8739
+step  2000 | train 1.6884 | eval 1.8542
+
+=== acc4_stoch (acc=4bit, r_stoch=True) ===
+step   250 | train 2.0382 | eval 2.1472
+step   500 | train 1.7019 | eval 1.8722
+step   750 | train 1.5885 | eval 1.7681
+step  1000 | train 1.5213 | eval 1.7295
+step  1250 | train 1.4807 | eval 1.6712
+step  1500 | train 1.4557 | eval 1.6517
+step  1750 | train 1.4444 | eval 1.6392
+step  2000 | train 1.4242 | eval 1.6239
+
+=== acc8_stoch (acc=8bit, r_stoch=True) ===
+step   250 | train 1.9761 | eval 2.0822
+step   500 | train 1.7200 | eval 1.8822
+step   750 | train 1.6103 | eval 1.7790
+step  1000 | train 1.5196 | eval 1.7176
+step  1250 | train 1.5061 | eval 1.6860
+step  1500 | train 3.2330 | eval 3.2641
+step  1750 | train 1.8974 | eval 2.0040
+step  2000 | train 1.6121 | eval 1.7847
+
+=== acc2_stoch (acc=2bit, r_stoch=True) ===
+step   250 | train 2.2888 | eval 2.3644
+step   500 | train 1.8446 | eval 2.0039
+step   750 | train 1.6657 | eval 1.8447
+step  1000 | train 1.5880 | eval 1.7820
+step  1250 | train 1.5781 | eval 1.7543
+step  1500 | train 1.5515 | eval 1.7286
+step  1750 | train 1.5389 | eval 1.7291
+step  2000 | train 1.5117 | eval 1.7103
+
+========== 결과 (final eval loss) ==========
+acc4_det     1.8542
+acc4_stoch   1.6239
+acc8_stoch   1.7847
+acc2_stoch   1.7103
+
+========== 가설 검증 ==========
+참조: acc4_det(exp15) 1.8618 / acc8_det(exp15) 1.7251 / fp32acc 1.6463 / pure_sr 1.7568
+stoch-r 효과 (4bit): +0.2304 — 누수 가설 지지!

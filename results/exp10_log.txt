@@ -1,0 +1,38 @@
+
+=== exp10_lr3 (lr=0.003, wd=0.1, batch=256) ===
+step   250 | train 2.1560 | eval 2.2061
+step   500 | train 1.9870 | eval 2.1806
+step   750 | train 1.7953 | eval 1.9299
+step  1000 | train 1.7295 | eval 1.8943
+step  1250 | train 1.7005 | eval 1.8526
+step  1500 | train 1.7772 | eval 1.9225
+step  1750 | train 1.6680 | eval 1.8335
+step  2000 | train 1.6430 | eval 1.8161
+
+=== exp10_lr6 (lr=0.006, wd=0.1, batch=256) ===
+step   250 | train 2.0739 | eval 2.1380
+step   500 | train 1.8094 | eval 1.9472
+step   750 | train 1.7645 | eval 1.9068
+step  1000 | train 1.6648 | eval 1.8303
+step  1250 | train 2.5414 | eval 2.5412
+step  1500 | train 1.7754 | eval 1.8924
+step  1750 | train 1.6578 | eval 1.8218
+step  2000 | train 1.6278 | eval 1.7803
+
+=== exp10_lr12 (lr=0.012, wd=0.1, batch=256) ===
+step   250 | train 2.3399 | eval 2.3775
+step   500 | train 1.8921 | eval 2.0027
+step   750 | train 1.8151 | eval 2.0199
+step  1000 | train 1.6708 | eval 1.8471
+step  1250 | train 1.9371 | eval 2.0236
+step  1500 | train 1.7146 | eval 1.8582
+step  1750 | train 1.6639 | eval 1.8104
+step  2000 | train 1.6455 | eval 1.8051
+
+========== 결과 (final eval loss) ==========
+exp10_lr3        1.8161
+exp10_lr6        1.7803
+exp10_lr12       1.8051
+
+========== 플립 SNR 이론 검증 ==========
+참고: 챔피언(fp32 latent) 1.6129 / fp32 순수 baseline 1.5482

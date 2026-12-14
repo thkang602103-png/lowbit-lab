@@ -1,0 +1,53 @@
+
+=== lion_fp32 ===
+step   250 | train 1.9478 | eval 2.0356
+step   500 | train 1.6330 | eval 1.8215
+step   750 | train 1.5955 | eval 1.7889
+step  1000 | train 1.6688 | eval 1.8239
+step  1250 | train 1.6055 | eval 1.8189
+step  1500 | train 1.6560 | eval 1.8270
+step  1750 | train 1.5840 | eval 1.8039
+step  2000 | train 1.6335 | eval 1.7848
+
+=== lion_8bit ===
+step   250 | train 1.9321 | eval 2.0289
+step   500 | train 1.6414 | eval 1.8336
+step   750 | train 1.6086 | eval 1.7898
+step  1000 | train 1.6736 | eval 1.8064
+step  1250 | train 1.6245 | eval 1.8211
+step  1500 | train 1.6800 | eval 1.8341
+step  1750 | train 1.6082 | eval 1.8158
+step  2000 | train 1.6614 | eval 1.8042
+
+=== lion_4bit ===
+step   250 | train 1.9678 | eval 2.0515
+step   500 | train 1.7127 | eval 1.8724
+step   750 | train 1.6870 | eval 1.8562
+step  1000 | train 1.7913 | eval 1.9198
+step  1250 | train 1.7746 | eval 1.9497
+step  1500 | train 1.8233 | eval 1.9426
+step  1750 | train 1.7665 | eval 1.9320
+step  2000 | train 1.8124 | eval 1.9328
+
+=== lion_2bit ===
+step   250 | train 2.4189 | eval 2.4602
+step   500 | train 2.3225 | eval 2.3572
+step   750 | train 2.2470 | eval 2.2842
+step  1000 | train 2.2449 | eval 2.2673
+step  1250 | train 2.1936 | eval 2.2463
+step  1500 | train 2.2045 | eval 2.2285
+step  1750 | train 2.1496 | eval 2.1974
+step  2000 | train 2.1443 | eval 2.1900
+
+========== 결과 (final eval loss) ==========
+lion_fp32    1.7848
+lion_8bit    1.8042
+lion_4bit    1.9328
+lion_2bit    2.1900
+
+========== Adam vs Lion 내성 비교 ==========
+ bits       Adam       Lion
+ fp32     1.6862     1.7848
+ 8bit     1.6878     1.8042
+ 4bit        inf     1.9328
+ 2bit        inf     2.1900

@@ -1,0 +1,63 @@
+
+=== pure_sr (sr, acc=fp32) ===
+step   250 | train 2.0335 | eval 2.1269
+step   500 | train 1.7895 | eval 1.9412
+step   750 | train 1.6936 | eval 1.8537
+step  1000 | train 1.6296 | eval 1.8142
+step  1250 | train 1.6258 | eval 1.7846
+step  1500 | train 1.6086 | eval 1.7766
+step  1750 | train 1.6048 | eval 1.7736
+step  2000 | train 1.5812 | eval 1.7568
+
+=== ef_fp32acc (ef, acc=fp32) ===
+step   250 | train 1.9349 | eval 2.0468
+step   500 | train 1.6814 | eval 1.8522
+step   750 | train 1.6117 | eval 1.7806
+step  1000 | train 2.0004 | eval 2.0724
+step  1250 | train 1.6395 | eval 1.7995
+step  1500 | train 1.5496 | eval 1.7201
+step  1750 | train 1.5106 | eval 1.6824
+step  2000 | train 1.4665 | eval 1.6463
+
+=== ef_acc8 (ef, acc=8bit) ===
+step   250 | train 1.9917 | eval 2.0844
+step   500 | train 1.6851 | eval 1.8605
+step   750 | train 1.5790 | eval 1.7593
+step  1000 | train 1.5322 | eval 1.7342
+step  1250 | train 1.4972 | eval 1.6840
+step  1500 | train 2.2105 | eval 2.2347
+step  1750 | train 1.6612 | eval 1.8137
+step  2000 | train 1.5626 | eval 1.7251
+
+=== ef_acc4 (ef, acc=4bit) ===
+step   250 | train 2.3923 | eval 2.4123
+step   500 | train 2.0495 | eval 2.1263
+step   750 | train 1.9257 | eval 2.0472
+step  1000 | train 1.8369 | eval 1.9769
+step  1250 | train 1.7991 | eval 1.9430
+step  1500 | train 1.7607 | eval 1.9050
+step  1750 | train 1.7224 | eval 1.9070
+step  2000 | train 1.6900 | eval 1.8618
+
+=== ef_acc2 (ef, acc=2bit) ===
+step   250 | train 2.4715 | eval 2.5021
+step   500 | train 2.4286 | eval 2.4532
+step   750 | train 2.4057 | eval 2.4394
+step  1000 | train 2.3881 | eval 2.4303
+step  1250 | train 2.3558 | eval 2.3971
+step  1500 | train 2.2089 | eval 2.2702
+step  1750 | train 2.1779 | eval 2.2535
+step  2000 | train 2.1318 | eval 2.2078
+
+========== 결과 (final eval loss) ==========
+pure_sr      1.7568
+ef_fp32acc   1.6463
+ef_acc8      1.7251
+ef_acc4      1.8618
+ef_acc2      2.2078
+
+========== 예측 검증 ==========
+P1 (EF > SR): +0.1105 — 지지
+P2 (acc4 ≈ acc fp32): 격차 +0.2155 — 기각
+참조: fp32 latent 챔피언 1.6129 / 순수 fp32 1.5482
+메모리 회계: ternary(1.58bit) + r(4bit) ≈ 5.6bit/param vs fp32 latent 32bit

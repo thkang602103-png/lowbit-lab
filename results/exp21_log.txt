@@ -1,0 +1,27 @@
+코퍼스 크기: 5.4M chars
+=== clamp2_acc4 (r_clamp=2.0) ===
+step 250 | eval 2.3689
+step 500 | eval 1.8462
+step 750 | eval 1.6942
+step 1000 | eval 1.6083
+step 1250 | eval 1.5627
+step 1500 | eval 1.5512
+step 1750 | eval 1.5143
+step 2000 | eval 1.5153
+final: 1.5153
+=== clamp4_acc4 (r_clamp=4.0) ===
+step 250 | eval 2.2884
+step 500 | eval 1.8412
+step 750 | eval 1.6939
+step 1000 | eval 1.6122
+step 1250 | eval 1.5988
+step 1500 | eval 1.5669
+step 1750 | eval 1.5402
+step 2000 | eval 1.5227
+final: 1.5227
+========== r_clamp 사냥 결과 ==========
+clamp1_acc4 (통제, exp20)      1.4976
+clamp2_acc4                  1.5153
+clamp4_acc4                  1.5227
+판정: clamp 확대로 개선되면 누수 확인, 악화되면 해상도 비용이 지배
+참조: fp32 1.4232 / pure_sr 1.6715

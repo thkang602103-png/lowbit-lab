@@ -1,0 +1,30 @@
+
+=== pure_ternary_det (순수 ternary 저장, stochastic=False) ===
+step   250 | train 2.4647 | eval 2.5039
+step   500 | train 2.4524 | eval 2.4865
+step   750 | train 2.4532 | eval 2.4828
+step  1000 | train 2.4390 | eval 2.4771
+step  1250 | train 2.4351 | eval 2.4730
+step  1500 | train 2.4528 | eval 2.4706
+step  1750 | train 2.4283 | eval 2.4577
+step  2000 | train 2.4071 | eval 2.4490
+
+=== pure_ternary_stoch (순수 ternary 저장, stochastic=True) ===
+step   250 | train 2.2118 | eval 2.2364
+step   500 | train 2.0052 | eval 2.0821
+step   750 | train 1.9197 | eval 2.0192
+step  1000 | train 1.8851 | eval 1.9883
+step  1250 | train 1.8092 | eval 1.9768
+step  1500 | train 1.8424 | eval 1.9520
+step  1750 | train 1.7521 | eval 1.9247
+step  2000 | train 1.7673 | eval 1.8981
+
+========== 결과 (final eval loss) ==========
+pure_ternary_det       2.4490
+pure_ternary_stoch     1.8981
+
+참고 기준선:
+  fp32 baseline           1.5482
+  latent fp32 챔피언      1.6129 (ternary+anneal+std forward)
+  latent 4bit stoch       1.6811
+  무학습 기준 loss         4.1744 (ln 65, 균등분포)

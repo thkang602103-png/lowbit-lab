@@ -1,0 +1,39 @@
+
+=== wd0 (lr=0.003, wd=0.0, batch=64) ===
+step   250 | train 2.1982 | eval 2.2395
+step   500 | train 1.9882 | eval 2.0810
+step   750 | train 1.9075 | eval 2.0144
+step  1000 | train 1.8895 | eval 1.9908
+step  1250 | train 1.7937 | eval 1.9840
+step  1500 | train 1.8389 | eval 1.9597
+step  1750 | train 1.7543 | eval 1.9292
+step  2000 | train 1.7796 | eval 1.9058
+
+=== wd0_lr_half (lr=0.0015, wd=0.0, batch=64) ===
+step   250 | train 2.3358 | eval 2.3666
+step   500 | train 2.1093 | eval 2.1625
+step   750 | train 2.0031 | eval 2.0711
+step  1000 | train 1.9534 | eval 2.0247
+step  1250 | train 1.8611 | eval 1.9977
+step  1500 | train 1.8887 | eval 1.9911
+step  1750 | train 1.8119 | eval 1.9708
+step  2000 | train 1.8247 | eval 1.9396
+
+=== wd0_batch256 (lr=0.003, wd=0.0, batch=256) ===
+step   250 | train 2.0920 | eval 2.1506
+step   500 | train 1.8860 | eval 1.9944
+step   750 | train 1.7839 | eval 1.9314
+step  1000 | train 1.7238 | eval 1.8781
+step  1250 | train 1.7162 | eval 1.9003
+step  1500 | train 1.6646 | eval 1.8320
+step  1750 | train 1.6381 | eval 1.8000
+step  2000 | train 1.6106 | eval 1.7958
+
+========== 결과 (final eval loss) ==========
+통제: exp08 wd0.1 기준             1.8981
+wd0                            1.9058
+wd0_lr_half                    1.9396
+wd0_batch256                   1.7958
+
+========== 가설 검증 ==========
+H1 (weight decay 독성): wd0 1.9058 vs wd0.1 1.8981 → 기각/불명확 (차이 -0.0077)

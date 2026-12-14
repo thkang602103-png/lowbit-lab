@@ -1,0 +1,25 @@
+
+=== fp32acc (seed=123) ===
+step 1000 | eval 1.7108
+step 2000 | eval 1.6166
+final: 1.6166
+
+=== acc4_stoch (seed=123) ===
+step 1000 | eval 1.6880
+step 2000 | eval 1.6159
+final: 1.6159
+
+=== fp32acc (seed=456) ===
+step 1000 | eval 1.6566
+step 2000 | eval 1.6173
+final: 1.6173
+
+=== acc4_stoch (seed=456) ===
+step 1000 | eval 1.6746
+step 2000 | eval 1.6144
+final: 1.6144
+
+========== 복제 결과 ==========
+조건            seed42    seed123   seed456   평균
+fp32acc         1.6463    1.6166    1.6173    1.6267
+acc4_stoch      1.6239    1.6159    1.6144    1.6181

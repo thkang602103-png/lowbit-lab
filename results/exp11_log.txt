@@ -1,0 +1,17 @@
+
+=== adaptive_scale (lr=0.006, lr_scale=0.006, batch=256) ===
+step   250 | train 1.8823 | eval 2.0141
+step   500 | train 1.7178 | eval 1.8808
+step   750 | train 1.6855 | eval 1.8463
+step  1000 | train 1.6541 | eval 1.8201
+step  1250 | train 1.6541 | eval 1.8089
+step  1500 | train 1.6466 | eval 1.8224
+step  1750 | train 1.6553 | eval 1.8013
+step  2000 | train 1.6147 | eval 1.7919
+
+========== 결과 ==========
+exp11 adaptive_scale   1.7919
+통제: exp10 frozen lr6 1.7803
+챔피언(fp32 latent)    1.6129
+
+learnable scale 효과: -0.0116 (불명확/기각)

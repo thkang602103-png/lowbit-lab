@@ -1,0 +1,53 @@
+
+=== binary_absmean ===
+step   250 | train 2.3071 | eval 2.3427
+step   500 | train 1.9607 | eval 2.0526
+step   750 | train 1.7913 | eval 1.9363
+step  1000 | train 1.7362 | eval 1.8574
+step  1250 | train 1.6213 | eval 1.8197
+step  1500 | train 1.6369 | eval 1.7941
+step  1750 | train 1.5316 | eval 1.7413
+step  2000 | train 1.5671 | eval 1.7223
+
+=== binary_std ===
+step   250 | train 2.1274 | eval 2.1672
+step   500 | train 1.8191 | eval 1.9613
+step   750 | train 1.7204 | eval 1.8678
+step  1000 | train 1.6794 | eval 1.8169
+step  1250 | train 1.5955 | eval 1.7988
+step  1500 | train 1.6267 | eval 1.7799
+step  1750 | train 1.5327 | eval 1.7447
+step  2000 | train 1.5885 | eval 1.7238
+
+=== ternary_absmean ===
+step   250 | train 2.3386 | eval 2.3774
+step   500 | train 2.1529 | eval 2.2065
+step   750 | train 2.0428 | eval 2.1298
+step  1000 | train 1.9858 | eval 2.0689
+step  1250 | train 1.9062 | eval 2.0385
+step  1500 | train 1.9166 | eval 2.0244
+step  1750 | train 1.8263 | eval 1.9936
+step  2000 | train 1.8529 | eval 1.9686
+
+=== ternary_std ===
+step   250 | train 2.3092 | eval 2.3408
+step   500 | train 2.0849 | eval 2.1610
+step   750 | train 1.9828 | eval 2.0737
+step  1000 | train 1.9226 | eval 2.0196
+step  1250 | train 1.8250 | eval 1.9827
+step  1500 | train 1.8529 | eval 1.9643
+step  1750 | train 1.7632 | eval 1.9377
+step  2000 | train 1.7744 | eval 1.9162
+
+========== 결과 (final eval loss) ==========
+binary_absmean       1.7223
+binary_std           1.7238
+ternary_absmean      1.9686
+ternary_std          1.9162
+
+========== 가설 검증 ==========
+P1 binary:  std 효과 -0.0015 (기각/불명확)
+P2 ternary: std 효과 +0.0524 (지지)
+(판정 기준 0.03 = 이 벤치마크의 GPU 비결정성 노이즈 바닥)
+
+참고: fp32 = 1.5482 / annealing 적용 전 ternary_hard = 1.9619

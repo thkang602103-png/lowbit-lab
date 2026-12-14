@@ -1,0 +1,52 @@
+
+=== w2_hard ===
+step   250 | train 2.1179 | eval 2.1707 | a=1.00
+step   500 | train 1.8702 | eval 1.9980 | a=1.00
+step   750 | train 1.7263 | eval 1.8973 | a=1.00
+step  1000 | train 1.6760 | eval 1.8112 | a=1.00
+step  1250 | train 1.5738 | eval 1.7839 | a=1.00
+step  1500 | train 1.5971 | eval 1.7726 | a=1.00
+step  1750 | train 1.5021 | eval 1.7326 | a=1.00
+step  2000 | train 1.5509 | eval 1.7170 | a=1.00
+
+=== w2_anneal ===
+step   250 | train 1.8895 | eval 1.9815 | a=0.25
+step   500 | train 1.5937 | eval 1.7725 | a=0.50
+step   750 | train 1.5416 | eval 1.7212 | a=0.75
+step  1000 | train 1.5597 | eval 1.7238 | a=1.00
+step  1250 | train 1.4440 | eval 1.6574 | a=1.00
+step  1500 | train 1.4647 | eval 1.6491 | a=1.00
+step  1750 | train 1.3665 | eval 1.6225 | a=1.00
+step  2000 | train 1.4268 | eval 1.6005 | a=1.00
+
+=== ternary_hard ===
+step   250 | train 2.3312 | eval 2.3694 | a=1.00
+step   500 | train 2.1436 | eval 2.2073 | a=1.00
+step   750 | train 2.0397 | eval 2.1197 | a=1.00
+step  1000 | train 1.9921 | eval 2.0624 | a=1.00
+step  1250 | train 1.8986 | eval 2.0374 | a=1.00
+step  1500 | train 1.9136 | eval 2.0137 | a=1.00
+step  1750 | train 1.8191 | eval 1.9755 | a=1.00
+step  2000 | train 1.8453 | eval 1.9619 | a=1.00
+
+=== ternary_anneal ===
+step   250 | train 1.9025 | eval 1.9922 | a=0.25
+step   500 | train 1.5894 | eval 1.7644 | a=0.50
+step   750 | train 1.4818 | eval 1.6729 | a=0.75
+step  1000 | train 1.5101 | eval 1.6603 | a=1.00
+step  1250 | train 1.4270 | eval 1.6424 | a=1.00
+step  1500 | train 1.4693 | eval 1.6491 | a=1.00
+step  1750 | train 1.3868 | eval 1.6323 | a=1.00
+step  2000 | train 1.4515 | eval 1.6293 | a=1.00
+
+========== 결과 (final eval loss) ==========
+w2_hard              1.7170
+w2_anneal            1.6005
+ternary_hard         1.9619
+ternary_anneal       1.6293
+
+========== 기법 효과 ==========
+w2:      annealing 효과 +0.1164 (개선!)
+ternary: annealing 효과 +0.3326 (개선!)
+
+참고: fp32 베이스라인 = 1.5482, exp01 w2 챔피언 = 1.6904

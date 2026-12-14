@@ -1,0 +1,31 @@
+
+=== 4bit_signed ===
+step 20: 발산 — 중단
+
+=== 4bit_unsigned ===
+step 21: 발산 — 중단
+
+=== 4bit_unsigned_detv ===
+step 61: 발산 — 중단
+
+=== 2bit_unsigned_detv ===
+step 17: 발산 — 중단
+
+=== 8bit_unsigned ===
+step   250 | train 1.9162 | eval 2.0078
+step   500 | train 1.6493 | eval 1.8199
+step   750 | train 1.5894 | eval 1.7629
+step  1000 | train 1.5747 | eval 1.7290
+step  1250 | train 1.5056 | eval 1.7112
+step  1500 | train 1.5442 | eval 1.7059
+step  1750 | train 1.4542 | eval 1.6932
+step  2000 | train 1.5281 | eval 1.6878
+
+========== 결과 (final eval loss) ==========
+4bit_signed          inf (step 20 발산)
+4bit_unsigned        inf (step 21 발산)
+4bit_unsigned_detv   inf (step 61 발산)
+2bit_unsigned_detv   inf (step 17 발산)
+8bit_unsigned        1.6878
+
+========== ablation 판정 ==========

@@ -1,0 +1,52 @@
+
+=== binary_anneal ===
+step   250 | train 1.9101 | eval 1.9904
+step   500 | train 1.6044 | eval 1.7851
+step   750 | train 1.5410 | eval 1.7318
+step  1000 | train 1.5626 | eval 1.7098
+step  1250 | train 1.4768 | eval 1.6840
+step  1500 | train 1.5039 | eval 1.6896
+step  1750 | train 1.4239 | eval 1.6661
+step  2000 | train 1.4807 | eval 1.6548
+
+=== ternary_anneal_std ===
+step   250 | train 1.8940 | eval 1.9875
+step   500 | train 1.5785 | eval 1.7574
+step   750 | train 1.4724 | eval 1.6686
+step  1000 | train 1.4862 | eval 1.6445
+step  1250 | train 1.4107 | eval 1.6247
+step  1500 | train 1.4469 | eval 1.6307
+step  1750 | train 1.3674 | eval 1.6164
+step  2000 | train 1.4299 | eval 1.6069
+
+=== ternary_anneal_stoch ===
+step   250 | train 1.9026 | eval 1.9916
+step   500 | train 1.6176 | eval 1.7945
+step   750 | train 1.5713 | eval 1.7563
+step  1000 | train 1.6063 | eval 1.7480
+step  1250 | train 1.5113 | eval 1.7031
+step  1500 | train 1.5303 | eval 1.6990
+step  1750 | train 1.4431 | eval 1.6755
+step  2000 | train 1.4976 | eval 1.6616
+
+=== ternary_full_combo ===
+step   250 | train 1.9021 | eval 1.9926
+step   500 | train 1.6324 | eval 1.8021
+step   750 | train 1.6001 | eval 1.7721
+step  1000 | train 1.6224 | eval 1.7577
+step  1250 | train 1.5159 | eval 1.7070
+step  1500 | train 1.5415 | eval 1.7016
+step  1750 | train 1.4371 | eval 1.6793
+step  2000 | train 1.4961 | eval 1.6664
+
+========== exp05 결과 (final eval loss) ==========
+binary_anneal                1.6548
+ternary_anneal_std           1.6069
+ternary_anneal_stoch         1.6616
+ternary_full_combo           1.6664
+
+참고 기준선:
+  fp32 baseline        1.5482
+  w2_anneal (챔피언)   1.6005
+  ternary_anneal only  1.6293
+  binary_hard per-row  1.7223

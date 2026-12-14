@@ -1,0 +1,75 @@
+
+=== fp32_long ===
+step   250 | train 1.8727 | eval 1.9924
+step   500 | train 1.6066 | eval 1.7377
+step   750 | train 1.4242 | eval 1.6481
+step  1000 | train 1.3783 | eval 1.6112
+step  1250 | train 1.3170 | eval 1.5819
+step  1500 | train 1.2961 | eval 1.5789
+step  1750 | train 1.2555 | eval 1.5375
+step  2000 | train 1.3008 | eval 1.5482
+step  2250 | train 1.2985 | eval 1.5376
+step  2500 | train 1.2260 | eval 1.5401
+step  2750 | train 1.2485 | eval 1.5449
+step  3000 | train 1.2408 | eval 1.5382
+step  3250 | train 1.1796 | eval 1.5498
+step  3500 | train 1.2117 | eval 1.5380
+step  3750 | train 1.1787 | eval 1.5566
+step  4000 | train 1.2148 | eval 1.5557
+step  4250 | train 1.1794 | eval 1.5560
+step  4500 | train 1.1161 | eval 1.5599
+step  4750 | train 1.1273 | eval 1.5610
+step  5000 | train 1.1490 | eval 1.5580
+
+=== w2_anneal_long ===
+step   250 | train 1.8788 | eval 1.9809
+step   500 | train 1.5952 | eval 1.7700
+step   750 | train 1.5338 | eval 1.7200
+step  1000 | train 1.5709 | eval 1.7171
+step  1250 | train 1.4485 | eval 1.6660
+step  1500 | train 1.4689 | eval 1.6487
+step  1750 | train 1.3779 | eval 1.6181
+step  2000 | train 1.4253 | eval 1.5995
+step  2250 | train 1.3829 | eval 1.6014
+step  2500 | train 1.3500 | eval 1.5906
+step  2750 | train 1.3739 | eval 1.5963
+step  3000 | train 1.3954 | eval 1.5927
+step  3250 | train 1.3784 | eval 1.5905
+step  3500 | train 1.3834 | eval 1.6103
+step  3750 | train 1.3502 | eval 1.5808
+step  4000 | train 1.3705 | eval 1.5868
+step  4250 | train 1.3366 | eval 1.5775
+step  4500 | train 1.3658 | eval 1.5927
+step  4750 | train 1.3456 | eval 1.5743
+step  5000 | train 1.3509 | eval 1.5789
+
+=== ternary_anneal_std_long ===
+step   250 | train 1.8945 | eval 1.9878
+step   500 | train 1.5797 | eval 1.7615
+step   750 | train 1.4752 | eval 1.6671
+step  1000 | train 1.4846 | eval 1.6477
+step  1250 | train 1.4101 | eval 1.6197
+step  1500 | train 1.4497 | eval 1.6289
+step  1750 | train 1.3680 | eval 1.6156
+step  2000 | train 1.4320 | eval 1.6081
+step  2250 | train 1.3858 | eval 1.6098
+step  2500 | train 1.3725 | eval 1.6093
+step  2750 | train 1.3877 | eval 1.6149
+step  3000 | train 1.4283 | eval 1.6090
+step  3250 | train 1.4011 | eval 1.6060
+step  3500 | train 1.4104 | eval 1.6146
+step  3750 | train 1.3785 | eval 1.6096
+step  4000 | train 1.4134 | eval 1.6168
+step  4250 | train 1.3584 | eval 1.6134
+step  4500 | train 1.4121 | eval 1.6306
+step  4750 | train 1.3932 | eval 1.6206
+step  5000 | train 1.4066 | eval 1.6236
+
+========== exp06 결과 (final eval loss) ==========
+fp32_long                    1.5580
+w2_anneal_long               1.5789
+ternary_anneal_std_long      1.6236
+
+========== 장기전 분석 ==========
+ternary(1.58bit) vs fp32 격차 @5000step: +0.0656
+참고: @2000step에서는 +0.059였음

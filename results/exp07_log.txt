@@ -1,0 +1,73 @@
+
+=== latent_fp32 (forward: ternary+anneal+std, storage: fp32) ===
+step   250 | train 1.8923 | eval 1.9882
+step   500 | train 1.5838 | eval 1.7602
+step   750 | train 1.4749 | eval 1.6636
+step  1000 | train 1.4881 | eval 1.6481
+step  1250 | train 1.4047 | eval 1.6283
+step  1500 | train 1.4466 | eval 1.6326
+step  1750 | train 1.3662 | eval 1.6206
+step  2000 | train 1.4315 | eval 1.6129
+
+=== latent8_det (forward: ternary+anneal+std, storage: 8bit/det) ===
+step   250 | train 1.9068 | eval 1.9904
+step   500 | train 1.5918 | eval 1.7727
+step   750 | train 1.4977 | eval 1.6881
+step  1000 | train 1.5245 | eval 1.6787
+step  1250 | train 1.4470 | eval 1.6644
+step  1500 | train 1.4905 | eval 1.6651
+step  1750 | train 1.4049 | eval 1.6529
+step  2000 | train 1.4789 | eval 1.6418
+
+=== latent4_det (forward: ternary+anneal+std, storage: 4bit/det) ===
+step   250 | train 2.5138 | eval 2.5455
+step   500 | train 2.4548 | eval 2.4919
+step   750 | train 2.4190 | eval 2.4467
+step  1000 | train 2.3733 | eval 2.3983
+step  1250 | train 2.2704 | eval 2.3150
+step  1500 | train 2.2257 | eval 2.2631
+step  1750 | train 2.1267 | eval 2.2076
+step  2000 | train 2.0878 | eval 2.1690
+
+=== latent4_stoch (forward: ternary+anneal+std, storage: 4bit/stoch) ===
+step   250 | train 1.9207 | eval 2.0026
+step   500 | train 1.6510 | eval 1.8235
+step   750 | train 1.5939 | eval 1.7598
+step  1000 | train 1.5841 | eval 1.7199
+step  1250 | train 1.4954 | eval 1.6967
+step  1500 | train 1.5435 | eval 1.7071
+step  1750 | train 1.4648 | eval 1.6833
+step  2000 | train 1.5354 | eval 1.6811
+
+=== latent2_det (forward: ternary+anneal+std, storage: 2bit/det) ===
+step   250 | train 2.6699 | eval 2.7073
+step   500 | train 2.5497 | eval 2.5670
+step   750 | train 2.4960 | eval 2.5133
+step  1000 | train 2.4453 | eval 2.4696
+step  1250 | train 2.4101 | eval 2.4338
+step  1500 | train 2.3704 | eval 2.3925
+step  1750 | train 2.2739 | eval 2.3373
+step  2000 | train 2.2084 | eval 2.2670
+
+=== latent2_stoch (forward: ternary+anneal+std, storage: 2bit/stoch) ===
+step   250 | train 2.3239 | eval 2.3689
+step   500 | train 2.1648 | eval 2.2116
+step   750 | train 2.0644 | eval 2.1296
+step  1000 | train 2.0251 | eval 2.0748
+step  1250 | train 1.9457 | eval 2.0744
+step  1500 | train 2.0011 | eval 2.0605
+step  1750 | train 1.9134 | eval 2.0425
+step  2000 | train 1.9398 | eval 2.0310
+
+========== 결과 (final eval loss) ==========
+latent_fp32      1.6129
+latent8_det      1.6418
+latent4_det      2.1690
+latent4_stoch    1.6811
+latent2_det      2.2670
+latent2_stoch    2.0310
+
+========== 분석 ==========
+참고: fp32 베이스라인 1.5482 / 챔피언(latent 무제한) exp05 재현값 위 latent_fp32 행 참조
+4bit에서 stochastic 효과: +0.4880 (stochastic 승)
+2bit에서 stochastic 효과: +0.2360 (stochastic 승)

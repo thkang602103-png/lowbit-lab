@@ -1,0 +1,47 @@
+
+=== states_fp32 (optimizer: fp32) ===
+step   250 | train 1.9168 | eval 1.9999
+step   500 | train 1.6422 | eval 1.8183
+step   750 | train 1.5985 | eval 1.7588
+step  1000 | train 1.5787 | eval 1.7274
+step  1250 | train 1.4977 | eval 1.6991
+step  1500 | train 1.5377 | eval 1.7039
+step  1750 | train 1.4585 | eval 1.6906
+step  2000 | train 1.5223 | eval 1.6862
+
+=== states_8bit (optimizer: 8bit) ===
+step   250 | train 1.9160 | eval 2.0030
+step   500 | train 1.6460 | eval 1.8195
+step   750 | train 1.5823 | eval 1.7613
+step  1000 | train 1.5791 | eval 1.7267
+step  1250 | train 1.4958 | eval 1.7064
+step  1500 | train 1.5357 | eval 1.7143
+step  1750 | train 1.4628 | eval 1.6927
+step  2000 | train 1.5296 | eval 1.6912
+
+=== states_4bit (optimizer: 4bit) ===
+step 14: 발산 — 이 조건은 여기서 중단
+
+=== states_2bit (optimizer: 2bit) ===
+step 10: 발산 — 이 조건은 여기서 중단
+
+=== sgd_zero_state (optimizer: sgd) ===
+step   250 | train 2.8634 | eval 2.9321
+step   500 | train 2.7733 | eval 2.8083
+step   750 | train 2.7391 | eval 2.7549
+step  1000 | train 2.6956 | eval 2.7228
+step  1250 | train 2.6743 | eval 2.6962
+step  1500 | train 2.6568 | eval 2.6778
+step  1750 | train 2.6554 | eval 2.6559
+step  2000 | train 2.6150 | eval 2.6443
+
+========== 결과 (final eval loss) ==========
+states_fp32      1.6862
+states_8bit      1.6912
+states_4bit      inf
+states_2bit      inf
+sgd_zero_state   2.6443
+
+========== 메모리 효율 판정 ==========
+states_8bit: 통제 대비 +0.0051 — 2.5B/param (실전 채택 가능)
+states_4bit: 통제 대비 +inf — 1.5B/param (손실 큼)

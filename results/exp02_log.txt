@@ -1,0 +1,55 @@
+
+=== w2_deterministic ===
+step   250 | train 2.1325 | eval 2.1818
+step   500 | train 1.8647 | eval 1.9863
+step   750 | train 1.7160 | eval 1.8883
+step  1000 | train 1.6762 | eval 1.8094
+step  1250 | train 1.5799 | eval 1.7796
+step  1500 | train 1.5948 | eval 1.7600
+step  1750 | train 1.4979 | eval 1.7260
+step  2000 | train 1.5401 | eval 1.6988
+--> final eval_loss 1.6988 | 양자화 후 0 비율 32.2%
+
+=== w2_stochastic ===
+step   250 | train 2.4510 | eval 2.4769
+step   500 | train 2.2565 | eval 2.2837
+step   750 | train 2.1136 | eval 2.1780
+step  1000 | train 2.0741 | eval 2.1316
+step  1250 | train 1.9755 | eval 2.0801
+step  1500 | train 1.9539 | eval 2.0564
+step  1750 | train 1.8590 | eval 2.0141
+step  2000 | train 1.8866 | eval 1.9882
+--> final eval_loss 1.9882 | 양자화 후 0 비율 51.5%
+
+=== ternary_deterministic ===
+step   250 | train 2.3404 | eval 2.3769
+step   500 | train 2.1477 | eval 2.2101
+step   750 | train 2.0380 | eval 2.1237
+step  1000 | train 1.9865 | eval 2.0643
+step  1250 | train 1.9000 | eval 2.0317
+step  1500 | train 1.9080 | eval 2.0182
+step  1750 | train 1.8256 | eval 1.9800
+step  2000 | train 1.8412 | eval 1.9727
+--> final eval_loss 1.9727 | 양자화 후 0 비율 0.7%
+
+=== ternary_stochastic ===
+step   250 | train 2.3331 | eval 2.3683
+step   500 | train 2.0736 | eval 2.1417
+step   750 | train 1.9272 | eval 2.0242
+step  1000 | train 1.8290 | eval 1.9361
+step  1250 | train 1.7167 | eval 1.8970
+step  1500 | train 1.7335 | eval 1.8696
+step  1750 | train 1.6288 | eval 1.8343
+step  2000 | train 1.6734 | eval 1.8119
+--> final eval_loss 1.8119 | 양자화 후 0 비율 6.4%
+
+========== 결과 (eval loss / 양자화 후 0 비율) ==========
+w2_deterministic         loss 1.6988 | zeros 32.2%
+w2_stochastic            loss 1.9882 | zeros 51.5%
+ternary_deterministic    loss 1.9727 | zeros 0.7%
+ternary_stochastic       loss 1.8119 | zeros 6.4%
+
+========== 가설 검증 ==========
+P1: stochastic ternary (1.8119) < deterministic ternary (1.9727)? 지지 (차이 +0.1608)
+P2: stochastic w2 (1.9882) < deterministic w2 (1.6988)? 기각/불명확 (차이 -0.2894)
+sparsity: det_ternary 0.7% vs stoch_ternary 6.4%

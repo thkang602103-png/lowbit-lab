@@ -1,0 +1,17 @@
+
+=== acc1_stoch (acc1) ===
+final: 1.9935
+
+=== garbage_fresh (fresh) ===
+final: 2.4685
+
+=== garbage_frozen (frozen) ===
+final: 2.0409
+
+========== 파괴 테스트 결과 ==========
+acc1_stoch       1.9935
+garbage_fresh    2.4685
+garbage_frozen   2.0409
+
+참조: acc4_stoch 1.6239 / acc2_stoch 1.7103 / pure_sr 1.7568 / fp32acc 1.6463
+판정: acc1이 1.7 미만이고 garbage가 멀쩡하면 → 기억 서사 붕괴, 노이즈 서사로 재해석

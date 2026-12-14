@@ -1,0 +1,45 @@
+셰익스피어 전집 다운로드 중...
+코퍼스 크기: 5.4M chars
+
+=== fp32 (fp32, 4.81M params) ===
+step 250 | eval 2.0992
+step 500 | eval 1.7163
+step 750 | eval 1.5536
+step 1000 | eval 1.4906
+step 1250 | eval 1.4698
+step 1500 | eval 1.4407
+step 1750 | eval 1.4268
+step 2000 | eval 1.4232
+final: 1.4232 / best: 1.4232
+
+=== pure_sr (sr, 4.81M params) ===
+step 250 | eval 2.0243
+step 500 | eval 1.9693
+step 750 | eval 1.7487
+step 1000 | eval 3.1115
+step 1250 | eval 1.8130
+step 1500 | eval 1.9628
+step 1750 | eval 1.7263
+step 2000 | eval 1.6715
+final: 1.6715 / best: 1.6715
+
+=== acc4_stoch (ef, 4.81M params) ===
+step 250 | eval 1.9424
+step 500 | eval 1.6606
+step 750 | eval 1.5896
+step 1000 | eval 1.5454
+step 1250 | eval 1.5264
+step 1500 | eval 1.5170
+step 1750 | eval 1.5052
+step 2000 | eval 1.4976
+final: 1.4976 / best: 1.4976
+
+========== 스케일업(6x) 결과 ==========
+fp32         final 1.4232 / best 1.4232
+pure_sr      final 1.6715 / best 1.6715
+acc4_stoch   final 1.4976 / best 1.4976
+
+========== 법칙 검증 ==========
+Q1 EF 우위: +0.1739 (0.82M에서는 +0.13) — 스케일 불변 생존
+Q2 fp32 대비 격차: +0.0743
+참고: fp32의 best-final 격차가 크면 과적합 체제 — 데이터 확장 한계 각주

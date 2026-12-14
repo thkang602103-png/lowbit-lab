@@ -1,0 +1,13 @@
+
+=== fullstack (seed=42) ===
+final: 1.6184
+
+=== fullstack (seed=123) ===
+final: 1.6007
+
+========== 풀스택 결과 ==========
+fullstack seed42: 1.6184
+fullstack seed123: 1.6007
+평균: 1.6096
+비교: EF+fp32상태 1.6181 / fp32 latent 챔피언 1.6129
+메모리: 풀스택 ~21.6bit/param vs fp32 학습 96bit — 약 4.4배 압축
