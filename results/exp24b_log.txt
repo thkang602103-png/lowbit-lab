@@ -1,0 +1,12 @@
+코퍼스 크기: 5.4M chars
+fp32 기존 측정: 완주했으나 peak 14.13GB — 물리 VRAM 초과, 페이징 기어감
+
+=== packed 시도 (2048d x 14L) ===
+파라미터: 705M
+step 100 | loss 3.0400 | peak 9.52GB
+step 200 | loss 2.8196 | peak 9.52GB
+step 300 | loss 2.7995 | peak 9.52GB
+[packed] 성공 — 학습 진행 | 최종 loss 2.7995 (초기 4.7373) | peak 9.52GB
+
+========== 경계 시연 결과 ==========
+packed  : 학습됨 — loss 4.74 → 2.80 | peak 9.52GB

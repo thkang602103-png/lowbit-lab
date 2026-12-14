@@ -1,0 +1,3 @@
+코퍼스 크기: 5.4M chars
+--- EF+adamw_fp32 ---
+EF+adamw_fp32 step 10: loss 1.707e+01, gmax 2.12e+00, emb_max 4.62e+00
