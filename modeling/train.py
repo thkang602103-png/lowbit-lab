@@ -130,6 +130,11 @@ def train(
             opt.step()
             ef.project(r_clamp=1.0, r_stochastic=True)
             tokens_seen += tok_per_step
+            lv = loss.item()
+            if step > warmup and (lv != lv or lv > 15.0):
+                print(f"step {step}: 폭발 감지(loss {lv:.1f}) — 자동 중단", flush=True)
+                writer.writerow([step, f"{lv:.4f}", "EXPLODED", 0, int(time.time()-t0)])
+                return model
 
             if step % eval_every == 0 or step == steps:
                 vl = evaluate(model, data, batch_size)
