@@ -1,0 +1,38 @@
+코퍼스 크기: 5.4M chars
+=== 풀스택 학습 시작 ===
+step 250 | eval 1.9583
+step 500 | eval 1.6744
+step 750 | eval 1.5955
+step 1000 | eval 1.5332
+step 1250 | eval 1.5221
+step 1500 | eval 1.5177
+step 1750 | eval 1.4993
+step 2000 | eval 1.5037
+
+=== 패킹 저장 검증 ===
+C:\Users\강\Desktop\lowbit-lab\.venv\Lib\site-packages\triton\knobs.py:524: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+bitwise 복원 정확: True
+가중치 저장: fp32 18.9MB → packed 1.23MB (15.3x 압축)
+커널 추론 오차: 4.04e-04
+
+=== 생성 샘플 (ternary 2bit 패킹 모델) ===
+To be, or not to be here of any man?
+
+PAROLLES.
+Look, the man that youth mighty repeal,
+And all yours, ay more.
+
+
+Enter Bardolphagat.
+
+BAPTISTA.
+His Tybalt’s cardinal, there’s wanton can
+Light and stay and allowing.
+
+BA
+
+=== 최종 회계 ===
+학습 eval loss: 1.5037 (fp32 통제 1.4232 / pure_sr 1.6715)
+모델 파라미터: 4.81M
+가중치 영구 저장: 1.23MB (fp32의 1/15)
