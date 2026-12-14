@@ -96,3 +96,27 @@ def ternary_matmul(x: torch.Tensor, packed_w: torch.Tensor, scale: torch.Tensor)
         BLOCK_M=BLOCK_M, BLOCK_N=BLOCK_N, BLOCK_K=BLOCK_K,
     )
     return y
+
+
+def pack_int4(n: torch.Tensor) -> torch.Tensor:
+    """int8 텐서(값 ∈ [-8, 7]) → uint8 니블 패킹. 마지막 차원을 2개씩 묶음.
+
+    인코딩: n + 8 ∈ [0, 15] 를 하위/상위 니블에.
+    """
+    assert n.dtype in (torch.int8, torch.int16, torch.int32, torch.int64, torch.uint8)
+    shape = n.shape
+    K = shape[-1]
+    pad = K % 2
+    if pad:
+        n = torch.nn.functional.pad(n, (0, 1))
+    c = (n + 8).to(torch.uint8).view(*shape[:-1], -1, 2)
+    packed = (c[..., 0] | (c[..., 1] << 4)).contiguous()
+    return packed
+
+
+def unpack_int4(packed: torch.Tensor, K: int) -> torch.Tensor:
+    """uint8 니블 패킹 → int8 [..., K]. 패딩 제거."""
+    lo = (packed & 0x0F)
+    hi = (packed >> 4)
+    n = torch.stack([lo, hi], dim=-1).view(*packed.shape[:-1], -1)[..., :K]
+    return n.to(torch.int8) - 8

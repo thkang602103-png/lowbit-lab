@@ -91,9 +91,11 @@ class QAdam(Optimizer):
                         state["m"] = torch.zeros_like(p)
                         state["v"] = torch.zeros_like(p)
                     else:
-                        state["qm"] = torch.zeros_like(p)
+                        # 저비트 상태는 정수 dtype으로 실제 저장 — fp32 껍데기 없음
+                        # qm: signed int8 / qv: unsigned uint8 (v_unsigned 기준)
+                        state["qm"] = torch.zeros_like(p, dtype=torch.int8)
                         state["sm"] = torch.zeros(1, device=p.device)
-                        state["qv"] = torch.zeros_like(p)
+                        state["qv"] = torch.zeros_like(p, dtype=torch.uint8)
                         state["sv"] = torch.zeros(1, device=p.device)
 
                 state["step"] += 1
@@ -123,9 +125,9 @@ class QAdam(Optimizer):
                     v_stoch = stochastic and not group["v_deterministic"]
                     qv, sv = self._quantize_state(v.sqrt(), bits, v_stoch,
                                                   unsigned=group["v_unsigned"])
-                    state["qm"] = qm
+                    state["qm"] = qm.to(torch.int8)
                     state["sm"] = sm
-                    state["qv"] = qv
+                    state["qv"] = qv.to(torch.uint8)
                     state["sv"] = sv
 
         return None

@@ -1,0 +1,27 @@
+코퍼스 크기: 5.4M chars
+--- A) fp32 베이스라인 (500스텝 메모리 측정) ---
+[fp32 baseline] peak VRAM: 3488.0MB
+[fp32] 영구 상태(이론): 57.7MB (weights+m+v)
+
+--- B) 패킹 풀스택 (2000스텝 풀 학습) ---
+=== 패킹 풀스택 학습 ===
+step 250 | eval 2.1664
+step 500 | eval 1.7476
+step 750 | eval 1.6044
+step 1000 | eval 1.5488
+step 1250 | eval 1.5244
+step 1500 | eval 1.5181
+step 1750 | eval 1.5187
+step 2000 | eval 1.4916
+[packed fullstack] peak VRAM: 3462.9MB
+패킹 왕복 bitwise 정확: True
+[packed] 영구 상태 실측: q/r 3.59MB + opt 9.73MB + fp32영역 0.36MB = 13.69MB
+학습 eval loss: 1.4916 (참조: fp32 1.4232 / unpadded EF 1.4976)
+
+========== 최종 대조 ==========
+                              fp32      packed      비율
+영구 상태                       57.7MB     13.69MB    4.2x
+피크 VRAM                   3488.0MB    3462.9MB   1.01x
+
+각주: packed의 fp32 가중치 scratch는 퓨전 커널로 제거 가능한 중복 —
+      영구 상태 비율이 시스템의 정보이론적 하한
