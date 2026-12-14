@@ -1,0 +1,247 @@
+[00:36:08] === exp25 야간 실험 시작 ===
+코퍼스 크기: 5.4M chars
+[00:36:09] --- packed S lr=0.0006 seed=42 ---
+[00:36:14] packed/S/lr0.0006/s42 step 100: loss 2.729
+[00:36:18] packed/S/lr0.0006/s42 step 200: loss 2.670
+[00:36:21] packed/S/lr0.0006/s42 step 300: loss 2.706
+[00:36:21] --- packed S lr=0.0015 seed=42 ---
+[00:36:25] packed/S/lr0.0015/s42 step 100: loss 2.599
+[00:36:28] packed/S/lr0.0015/s42 step 200: loss 2.617
+[00:36:31] packed/S/lr0.0015/s42 step 300: loss 2.652
+[00:36:31] --- packed S lr=0.003 seed=42 ---
+[00:36:34] packed/S/lr0.003/s42 step 100: loss 2.573
+[00:36:38] packed/S/lr0.003/s42 step 200: loss 2.584
+[00:36:41] packed/S/lr0.003/s42 step 300: loss 2.630
+[00:36:41] --- packed S lr=0.006 seed=42 ---
+[00:36:44] packed/S/lr0.006/s42 step 100: loss 2.558
+[00:36:48] packed/S/lr0.006/s42 step 200: loss 2.589
+[00:36:51] packed/S/lr0.006/s42 step 300: loss 2.583
+[00:36:51] --- packed S lr=0.012 seed=42 ---
+[00:36:54] packed/S/lr0.012/s42 step 100: loss 2.577
+[00:36:57] packed/S/lr0.012/s42 step 200: loss 2.611
+[00:37:01] packed/S/lr0.012/s42 step 300: loss 2.627
+[00:37:01] --- packed S lr=0.024 seed=42 ---
+[00:37:04] packed/S/lr0.024/s42 step 100: loss 2.589
+[00:37:08] packed/S/lr0.024/s42 step 200: loss 2.629
+[00:37:11] packed/S/lr0.024/s42 step 300: loss 2.674
+[00:37:11] --- packed M lr=0.0006 seed=42 ---
+[00:37:16] packed/M/lr0.0006/s42 step 100: loss 2.598
+[00:37:21] packed/M/lr0.0006/s42 step 200: loss 2.604
+[00:37:25] packed/M/lr0.0006/s42 step 300: loss 2.522
+[00:37:26] --- packed M lr=0.0015 seed=42 ---
+[00:37:30] packed/M/lr0.0015/s42 step 100: loss 2.613
+[00:37:35] packed/M/lr0.0015/s42 step 200: loss 2.614
+[00:37:40] packed/M/lr0.0015/s42 step 300: loss 2.540
+[00:37:40] --- packed M lr=0.003 seed=42 ---
+[00:37:46] packed/M/lr0.003/s42 step 100: loss 2.689
+[00:37:50] packed/M/lr0.003/s42 step 200: loss 2.683
+[00:37:56] packed/M/lr0.003/s42 step 300: loss 2.605
+[00:37:56] --- packed M lr=0.006 seed=42 ---
+[00:38:01] packed/M/lr0.006/s42 step 100: loss 2.782
+[00:38:06] packed/M/lr0.006/s42 step 200: loss 2.726
+[00:38:11] packed/M/lr0.006/s42 step 300: loss 2.614
+[00:38:12] --- packed M lr=0.012 seed=42 ---
+[00:38:17] packed/M/lr0.012/s42 step 100: loss 2.802
+[00:38:22] packed/M/lr0.012/s42 step 200: loss 2.756
+[00:38:28] packed/M/lr0.012/s42 step 300: loss 2.629
+[00:38:28] --- packed M lr=0.024 seed=42 ---
+[00:38:28] packed/M/lr0.024/s42 step 10: 폭발(1210.9) — 중단
+[00:38:29] --- packed L lr=0.0006 seed=42 ---
+[00:38:44] packed/L/lr0.0006/s42 step 100: loss 2.708
+[00:38:58] packed/L/lr0.0006/s42 step 200: loss 2.571
+[00:39:12] packed/L/lr0.0006/s42 step 300: loss 2.586
+[00:39:12] --- packed L lr=0.0015 seed=42 ---
+[00:39:28] packed/L/lr0.0015/s42 step 100: loss 2.743
+[00:39:42] packed/L/lr0.0015/s42 step 200: loss 2.618
+[00:39:56] packed/L/lr0.0015/s42 step 300: loss 2.676
+[00:39:56] --- packed L lr=0.003 seed=42 ---
+[00:40:11] packed/L/lr0.003/s42 step 100: loss 2.935
+[00:40:24] packed/L/lr0.003/s42 step 200: loss 2.732
+[00:40:38] packed/L/lr0.003/s42 step 300: loss 2.754
+[00:40:38] --- packed L lr=0.006 seed=42 ---
+[00:40:53] packed/L/lr0.006/s42 step 100: loss 9.259
+[00:40:53] packed/L/lr0.006/s42 step 102: 폭발(66.3) — 중단
+[00:40:53] --- packed L lr=0.012 seed=42 ---
+[00:40:56] packed/L/lr0.012/s42 step 11: 폭발(70.7) — 중단
+[00:40:56] --- packed L lr=0.024 seed=42 ---
+[00:40:57] packed/L/lr0.024/s42 step 4: 폭발(93.1) — 중단
+[00:40:57] --- packed XL lr=0.0006 seed=42 ---
+[00:42:46] packed/XL/lr0.0006/s42 step 100: loss 2.979
+[00:44:32] packed/XL/lr0.0006/s42 step 200: loss 2.757
+[00:46:17] packed/XL/lr0.0006/s42 step 300: loss 2.662
+[00:46:17] --- packed XL lr=0.0015 seed=42 ---
+[00:48:06] packed/XL/lr0.0015/s42 step 100: loss 3.030
+[00:49:51] packed/XL/lr0.0015/s42 step 200: loss 2.801
+[00:51:37] packed/XL/lr0.0015/s42 step 300: loss 2.734
+[00:51:37] --- packed XL lr=0.003 seed=42 ---
+[00:53:26] packed/XL/lr0.003/s42 step 100: loss 3.146
+[00:55:11] packed/XL/lr0.003/s42 step 200: loss 2.879
+[00:56:56] packed/XL/lr0.003/s42 step 300: loss 2.745
+[00:56:56] --- packed XL lr=0.006 seed=42 ---
+[00:57:08] packed/XL/lr0.006/s42 step 7: 폭발(384.3) — 중단
+[00:57:08] --- packed XL lr=0.012 seed=42 ---
+[00:57:21] packed/XL/lr0.012/s42 step 9: 폭발(1445.9) — 중단
+[00:57:22] --- packed XL lr=0.024 seed=42 ---
+[00:57:29] packed/XL/lr0.024/s42 step 3: 폭발(153.2) — 중단
+[00:57:29] --- packed S lr=0.0006 seed=123 ---
+[00:57:33] packed/S/lr0.0006/s123 step 100: loss 2.696
+[00:57:36] packed/S/lr0.0006/s123 step 200: loss 2.603
+[00:57:39] packed/S/lr0.0006/s123 step 300: loss 2.500
+[00:57:39] --- packed S lr=0.0015 seed=123 ---
+[00:57:42] packed/S/lr0.0015/s123 step 100: loss 2.588
+[00:57:45] packed/S/lr0.0015/s123 step 200: loss 2.517
+[00:57:48] packed/S/lr0.0015/s123 step 300: loss 2.444
+[00:57:48] --- packed S lr=0.003 seed=123 ---
+[00:57:51] packed/S/lr0.003/s123 step 100: loss 2.558
+[00:57:54] packed/S/lr0.003/s123 step 200: loss 2.485
+[00:57:57] packed/S/lr0.003/s123 step 300: loss 2.410
+[00:57:57] --- packed S lr=0.006 seed=123 ---
+[00:58:00] packed/S/lr0.006/s123 step 100: loss 2.550
+[00:58:03] packed/S/lr0.006/s123 step 200: loss 2.472
+[00:58:06] packed/S/lr0.006/s123 step 300: loss 2.393
+[00:58:06] --- packed S lr=0.012 seed=123 ---
+[00:58:09] packed/S/lr0.012/s123 step 100: loss 2.557
+[00:58:13] packed/S/lr0.012/s123 step 200: loss 2.508
+[00:58:16] packed/S/lr0.012/s123 step 300: loss 2.454
+[00:58:16] --- packed S lr=0.024 seed=123 ---
+[00:58:19] packed/S/lr0.024/s123 step 100: loss 2.574
+[00:58:22] packed/S/lr0.024/s123 step 200: loss 2.523
+[00:58:25] packed/S/lr0.024/s123 step 300: loss 2.483
+[00:58:25] --- packed M lr=0.0006 seed=123 ---
+[00:58:30] packed/M/lr0.0006/s123 step 100: loss 2.575
+[00:58:34] packed/M/lr0.0006/s123 step 200: loss 2.498
+[00:58:39] packed/M/lr0.0006/s123 step 300: loss 2.417
+[00:58:39] --- packed M lr=0.0015 seed=123 ---
+[00:58:43] packed/M/lr0.0015/s123 step 100: loss 2.662
+[00:58:48] packed/M/lr0.0015/s123 step 200: loss 2.525
+[00:58:52] packed/M/lr0.0015/s123 step 300: loss 2.484
+[00:58:53] --- packed M lr=0.003 seed=123 ---
+[00:58:57] packed/M/lr0.003/s123 step 100: loss 2.692
+[00:59:02] packed/M/lr0.003/s123 step 200: loss 2.556
+[00:59:06] packed/M/lr0.003/s123 step 300: loss 2.536
+[00:59:06] --- packed M lr=0.006 seed=123 ---
+[00:59:11] packed/M/lr0.006/s123 step 100: loss 2.808
+[00:59:16] packed/M/lr0.006/s123 step 200: loss 2.604
+[00:59:20] packed/M/lr0.006/s123 step 300: loss 2.570
+[00:59:20] --- packed M lr=0.012 seed=123 ---
+[00:59:25] packed/M/lr0.012/s123 step 100: loss 2.841
+[00:59:29] packed/M/lr0.012/s123 step 200: loss 2.619
+[00:59:34] packed/M/lr0.012/s123 step 300: loss 2.577
+[00:59:34] --- packed M lr=0.024 seed=123 ---
+[00:59:39] packed/M/lr0.024/s123 step 100: loss 2.977
+[00:59:43] packed/M/lr0.024/s123 step 200: loss 2.613
+[00:59:48] packed/M/lr0.024/s123 step 300: loss 2.580
+[00:59:48] --- packed L lr=0.0006 seed=123 ---
+[01:00:02] packed/L/lr0.0006/s123 step 100: loss 2.711
+[01:00:16] packed/L/lr0.0006/s123 step 200: loss 2.482
+[01:00:29] packed/L/lr0.0006/s123 step 300: loss 2.513
+[01:00:29] --- packed L lr=0.0015 seed=123 ---
+[01:00:44] packed/L/lr0.0015/s123 step 100: loss 2.787
+[01:00:57] packed/L/lr0.0015/s123 step 200: loss 2.555
+[01:01:11] packed/L/lr0.0015/s123 step 300: loss 2.629
+[01:01:11] --- packed L lr=0.003 seed=123 ---
+[01:01:25] packed/L/lr0.003/s123 step 100: loss 2.822
+[01:01:39] packed/L/lr0.003/s123 step 200: loss 2.598
+[01:01:52] packed/L/lr0.003/s123 step 300: loss 2.659
+[01:01:52] --- packed L lr=0.006 seed=123 ---
+[01:02:07] packed/L/lr0.006/s123 step 100: loss 2.962
+[01:02:20] packed/L/lr0.006/s123 step 200: loss 2.675
+[01:02:34] packed/L/lr0.006/s123 step 300: loss 2.669
+[01:02:34] --- packed L lr=0.012 seed=123 ---
+[01:02:42] packed/L/lr0.012/s123 step 54: 폭발(3935.9) — 중단
+[01:02:42] --- packed L lr=0.024 seed=123 ---
+[01:02:43] packed/L/lr0.024/s123 step 4: 폭발(79.0) — 중단
+[01:02:43] --- packed XL lr=0.0006 seed=123 ---
+[01:04:31] packed/XL/lr0.0006/s123 step 100: loss 3.058
+[01:06:15] packed/XL/lr0.0006/s123 step 200: loss 2.712
+[01:07:58] packed/XL/lr0.0006/s123 step 300: loss 2.689
+[01:07:58] --- packed XL lr=0.0015 seed=123 ---
+[01:09:45] packed/XL/lr0.0015/s123 step 100: loss 3.158
+[01:11:29] packed/XL/lr0.0015/s123 step 200: loss 2.821
+[01:13:12] packed/XL/lr0.0015/s123 step 300: loss 2.743
+[01:13:12] --- packed XL lr=0.003 seed=123 ---
+[01:14:59] packed/XL/lr0.003/s123 step 100: loss 3.078
+[01:16:42] packed/XL/lr0.003/s123 step 200: loss 2.811
+[01:18:26] packed/XL/lr0.003/s123 step 300: loss 2.751
+[01:18:26] --- packed XL lr=0.006 seed=123 ---
+[01:18:43] packed/XL/lr0.006/s123 step 12: 폭발(205.2) — 중단
+[01:18:43] --- packed XL lr=0.012 seed=123 ---
+[01:18:50] packed/XL/lr0.012/s123 step 3: 폭발(92.9) — 중단
+[01:18:50] --- packed XL lr=0.024 seed=123 ---
+[01:18:57] packed/XL/lr0.024/s123 step 3: 폭발(282.0) — 중단
+[01:18:58] --- fp32 통제 XL lr=1.5e-3 ---
+[01:23:13] fp32/XL/lr0.0015/s42 step 100: loss 3.285
+[01:27:26] fp32/XL/lr0.0015/s42 step 200: loss 3.008
+[01:31:38] fp32/XL/lr0.0015/s42 step 300: loss 2.870
+[01:31:39] --- 장기전 packed XL lr=1.5e-3 x 2000스텝 ---
+[01:33:26] longrun/XL/lr0.0015/s42 step 100: loss 3.030
+[01:35:09] longrun/XL/lr0.0015/s42 step 200: loss 2.801
+[01:36:52] longrun/XL/lr0.0015/s42 step 300: loss 2.734
+[01:38:36] longrun/XL/lr0.0015/s42 step 400: loss 2.538
+[01:40:19] longrun/XL/lr0.0015/s42 step 500: loss 2.718
+[01:42:02] longrun/XL/lr0.0015/s42 step 600: loss 2.647
+[01:43:46] longrun/XL/lr0.0015/s42 step 700: loss 2.580
+[01:45:29] longrun/XL/lr0.0015/s42 step 800: loss 2.689
+[01:47:13] longrun/XL/lr0.0015/s42 step 900: loss 2.538
+[01:48:56] longrun/XL/lr0.0015/s42 step 1000: loss 2.517
+[01:50:39] longrun/XL/lr0.0015/s42 step 1100: loss 2.633
+[01:52:23] longrun/XL/lr0.0015/s42 step 1200: loss 2.637
+[01:54:06] longrun/XL/lr0.0015/s42 step 1300: loss 2.550
+[01:55:50] longrun/XL/lr0.0015/s42 step 1400: loss 2.656
+[01:57:33] longrun/XL/lr0.0015/s42 step 1500: loss 2.603
+[01:59:17] longrun/XL/lr0.0015/s42 step 1600: loss 2.538
+[02:01:00] longrun/XL/lr0.0015/s42 step 1700: loss 2.572
+[02:02:44] longrun/XL/lr0.0015/s42 step 1800: loss 2.529
+[02:04:28] longrun/XL/lr0.0015/s42 step 1900: loss 2.559
+[02:06:11] longrun/XL/lr0.0015/s42 step 2000: loss 2.523
+
+[02:06:11] === 분석: ratio(lr/scale) vs 결과 ===
+L   s42 ratio   0.04 | 안정 final 2.5858
+L   s123 ratio   0.04 | 안정 final 2.5132
+L   s42 ratio   0.10 | 안정 final 2.6763
+L   s123 ratio   0.10 | 안정 final 2.6291
+L   s42 ratio   0.19 | 안정 final 2.7536
+L   s123 ratio   0.19 | 안정 final 2.6586
+L   s42 ratio   0.38 | 폭발 final 66.2819
+L   s123 ratio   0.38 | 안정 final 2.6689
+L   s42 ratio   0.76 | 폭발 final 70.7294
+L   s123 ratio   0.76 | 폭발 final 3935.8501
+L   s42 ratio   1.52 | 폭발 final 93.1055
+L   s123 ratio   1.52 | 폭발 final 79.0094
+M   s42 ratio   0.03 | 안정 final 2.5217
+M   s123 ratio   0.03 | 안정 final 2.4169
+M   s42 ratio   0.07 | 안정 final 2.5398
+M   s123 ratio   0.07 | 안정 final 2.4845
+M   s42 ratio   0.13 | 안정 final 2.6051
+M   s123 ratio   0.13 | 안정 final 2.5356
+M   s42 ratio   0.27 | 안정 final 2.6142
+M   s123 ratio   0.27 | 안정 final 2.5698
+M   s123 ratio   0.54 | 안정 final 2.5771
+M   s42 ratio   0.54 | 안정 final 2.6294
+M   s42 ratio   1.07 | 폭발 final 1210.9288
+M   s123 ratio   1.07 | 안정 final 2.5801
+S   s42 ratio   0.01 | 안정 final 2.7057
+S   s123 ratio   0.01 | 안정 final 2.5003
+S   s42 ratio   0.03 | 안정 final 2.6523
+S   s123 ratio   0.03 | 안정 final 2.4440
+S   s42 ratio   0.07 | 안정 final 2.6304
+S   s123 ratio   0.07 | 안정 final 2.4104
+S   s123 ratio   0.13 | 안정 final 2.3934
+S   s42 ratio   0.14 | 안정 final 2.5825
+S   s42 ratio   0.27 | 안정 final 2.6275
+S   s123 ratio   0.27 | 안정 final 2.4545
+S   s123 ratio   0.54 | 안정 final 2.4832
+S   s42 ratio   0.54 | 안정 final 2.6742
+XL  s42 ratio   0.05 | 안정 final 2.6624
+XL  s123 ratio   0.05 | 안정 final 2.6893
+XL  s42 ratio   0.13 | 안정 final 2.7345
+XL  s123 ratio   0.13 | 안정 final 2.7426
+XL  s42 ratio   0.27 | 안정 final 2.7447
+XL  s123 ratio   0.27 | 안정 final 2.7507
+XL  s123 ratio   0.54 | 폭발 final 205.2441
+XL  s42 ratio   0.54 | 폭발 final 384.3393
+XL  s42 ratio   1.07 | 폭발 final 1445.8586
+XL  s123 ratio   1.07 | 폭발 final 92.9177
+XL  s42 ratio   2.15 | 폭발 final 153.1785
+XL  s123 ratio   2.15 | 폭발 final 282.0293
+[02:06:11] === 야간 실험 완료 ===
