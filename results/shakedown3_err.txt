@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "C:\Users\강\Desktop\lowbit-lab\modeling\train.py", line 174, in <module>
+    train(run_name=args.run_name, d=args.d, n_layer=args.n_layer,
+  File "C:\Users\강\Desktop\lowbit-lab\modeling\train.py", line 148, in train
+    save_packed_checkpoint(model, ef, opt, step, cfg, ckpt_dir / f"{run_name}_latest.pt")
+  File "C:\Users\강\Desktop\lowbit-lab\modeling\train.py", line 61, in save_packed_checkpoint
+    return _save_fixed(model, ef, opt, step, cfg, path)
+           ^^^^^^^^^^^
+NameError: name '_save_fixed' is not defined

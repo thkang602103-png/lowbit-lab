@@ -1,0 +1,2 @@
+step,train_loss,val_loss,tok_per_s,elapsed_s
+500,6.2783,6.3520,31549,129

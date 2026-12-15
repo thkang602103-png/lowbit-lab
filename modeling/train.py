@@ -57,7 +57,8 @@ def evaluate(model, data, batch_size, n_batches=10):
 
 
 def save_packed_checkpoint(model, ef, opt, step, cfg, path):
-    """패킹 상태 그대로 저장 — 이것이 우리 시스템의 진짜 체크포인트."""
+    """패킹 상태 전체 저장 (수정 완료판)."""
+    return _save_fixed(model, ef, opt, step, cfg, path)
     ckpt = {"step": step, "config": cfg, "model_fp32exempt": {}, "quant": {}}
     for name, m in model.named_modules():
         if hasattr(m, "_pef_q"):
@@ -127,6 +128,7 @@ def train(
                 _, loss = model(x, y)
             opt.zero_grad()
             loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
             ef.project(r_clamp=1.0, r_stochastic=True)
             tokens_seen += tok_per_step
@@ -197,7 +199,7 @@ def load_packed_checkpoint(model, ef, opt, path):
 # === 수정판 (2024-12-15): 속성명 오류(_pef_q→_pef_pq) + 임베딩 누락 수정 ===
 # 아래 정의가 위의 것을 덮어쓴다 (python last-wins)
 
-def save_packed_checkpoint(model, ef, opt, step, cfg, path):  # noqa: F811
+def _save_fixed(model, ef, opt, step, cfg, path):
     """패킹 상태 전체 저장 — 수정판: 실제 속성명 사용 + 비양자화 파라미터 전부."""
     ckpt = {"step": step, "config": cfg, "fp32": {}, "quant": {}}
     name_of = {m: n for n, m in model.named_modules()}
@@ -216,7 +218,7 @@ def save_packed_checkpoint(model, ef, opt, step, cfg, path):  # noqa: F811
     torch.save(ckpt, path)
 
 
-def load_packed_checkpoint(model, ef, opt, path):  # noqa: F811
+def _load_fixed_impl(model, ef, opt, path):
     ckpt = torch.load(path, map_location="cpu", weights_only=False)
     mods = dict(model.named_modules())
     from quantlib.packed import unpack_ternary
