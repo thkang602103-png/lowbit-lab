@@ -541,3 +541,13 @@
 **④ 미스터리: narrow-deep 넷은 ratio 2.0에서도 폭발확률 1/3에 그침 — 완전폭발 저항성. 미해결**
 **⑤ 이론 숙제: 단순 noise/signal 논증은 ratio 단독을 예측하지만 기각됨 —
    lr×d 스케일링의 메커니즘 (muP와의 연결?) 미해결**
+
+---
+## 모델 시리즈 명명: LETO ★
+**LETO = Low-bit Error-feedback Ternary Operator** — 이 연구의 기술 DNA를 담은 백로ronym.
+
+명명 체계:
+- LETO-AAA  — 134M (d768/L12) — 첫 파일럿. 건전지 최소 규격 = 가장 작지만 실제로 작동
+- LETO-AA   — ~500M급 (미래)
+- LETO-C    — 1-3B급 (A100 시나리오)
+- LETO-D    — 7B급 (경계 시연 종결판)
