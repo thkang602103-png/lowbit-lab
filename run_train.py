@@ -1,0 +1,18 @@
+"""학습 실행 래퍼 — import를 완료한 뒤 train()을 호출하므로
+파일 내 정의 순서 함정을 우회한다."""
+import sys
+sys.path.insert(0, ".")
+from modeling.train import train
+
+if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--run_name", default="pilot")
+    ap.add_argument("--d", type=int, default=768)
+    ap.add_argument("--n_layer", type=int, default=12)
+    ap.add_argument("--batch_size", type=int, default=32)
+    ap.add_argument("--steps", type=int, default=10000)
+    ap.add_argument("--lr", type=float, default=None)
+    args = ap.parse_args()
+    train(run_name=args.run_name, d=args.d, n_layer=args.n_layer,
+          batch_size=args.batch_size, steps=args.steps, lr=args.lr)

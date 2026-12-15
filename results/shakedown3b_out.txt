@@ -1,0 +1,3 @@
+[shakedown3b] 134.3M params | lr 2.00e-03 | batch 32x256
+[14:37:00] step 500 | train 6.291 | val 6.348 | 31.2k tok/s
+[14:39:12] step 1000 | train 5.832 | val 5.878 | 31.2k tok/s
