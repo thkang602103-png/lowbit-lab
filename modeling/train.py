@@ -192,3 +192,45 @@ def load_packed_checkpoint(model, ef, opt, path):
             params[name].copy_(t.to(DEVICE))
     opt.load_state_dict(ckpt["opt_state"])
     return ckpt["step"], ckpt["config"]
+
+
+# === 수정판 (2024-12-15): 속성명 오류(_pef_q→_pef_pq) + 임베딩 누락 수정 ===
+# 아래 정의가 위의 것을 덮어쓴다 (python last-wins)
+
+def save_packed_checkpoint(model, ef, opt, step, cfg, path):  # noqa: F811
+    """패킹 상태 전체 저장 — 수정판: 실제 속성명 사용 + 비양자화 파라미터 전부."""
+    ckpt = {"step": step, "config": cfg, "fp32": {}, "quant": {}}
+    name_of = {m: n for n, m in model.named_modules()}
+    for m in ef.layers:
+        ckpt["quant"][name_of[m]] = {
+            "pq": m._pef_pq.cpu(), "pr": m._pef_pr.cpu(),
+            "scale": m._pef_scale.cpu(), "K": m._pef_K,
+            "shape": list(m.weight.shape),
+        }
+    # 양자화 레이어의 weight를 제외한 모든 파라미터 (임베딩/LN/lm_head) 저장
+    quant_weights = {m.weight for m in ef.layers}
+    for name, p in model.named_parameters():
+        if p not in quant_weights:
+            ckpt["fp32"][name] = p.detach().cpu()
+    ckpt["opt_state"] = opt.state_dict()
+    torch.save(ckpt, path)
+
+
+def load_packed_checkpoint(model, ef, opt, path):  # noqa: F811
+    ckpt = torch.load(path, map_location="cpu", weights_only=False)
+    mods = dict(model.named_modules())
+    from quantlib.packed import unpack_ternary
+    for name, blob in ckpt["quant"].items():
+        m = mods[name]
+        m._pef_pq = blob["pq"].to(DEVICE)
+        m._pef_pr = blob["pr"].to(DEVICE)
+        m._pef_scale = blob["scale"].to(DEVICE)
+        m._pef_K = blob["K"]
+        q_int = unpack_ternary(m._pef_pq, m._pef_K)
+        m.weight.data.copy_(q_int * m._pef_scale)
+    with torch.no_grad():
+        params = dict(model.named_parameters())
+        for name, t in ckpt["fp32"].items():
+            params[name].copy_(t.to(DEVICE))
+    opt.load_state_dict(ckpt["opt_state"])
+    return ckpt["step"], ckpt["config"]

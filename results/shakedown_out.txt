@@ -1,1 +1,9 @@
 [shakedown] 134.3M params | lr 3.91e-03 | batch 32x256
+[08:30:30] step 500 | train 6.298 | val 6.422 | 27.5k tok/s
+[08:32:51] step 1000 | train 5.899 | val 5.931 | 28.3k tok/s
+[08:35:02] step 1500 | train 5.680 | val 5.715 | 29.2k tok/s
+[08:37:24] step 2000 | train 5.611 | val 5.627 | 29.1k tok/s
+[08:39:45] step 2500 | train 5.404 | val 5.547 | 29.1k tok/s
+[08:42:03] step 3000 | train 5.309 | val 5.499 | 29.2k tok/s
+[08:44:11] step 3500 | train 5.465 | val 5.427 | 29.6k tok/s
+step 3647: 폭발 감지(loss 15.9) — 자동 중단

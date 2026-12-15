@@ -1,0 +1,1 @@
+[shakedown2] 134.3M params | lr 2.00e-03 | batch 32x256
