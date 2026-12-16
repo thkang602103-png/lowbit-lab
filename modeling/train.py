@@ -56,6 +56,69 @@ def evaluate(model, data, batch_size, n_batches=10):
     return tot / n_batches
 
 
+def measure_vitals(model, ef, prev_pq, opt=None):
+    """패킹 상태 생체신호 — 폭발의 범행 현장 카메라 (shakedown3b가 3연 폭발했으나
+    fp32 계기판엔 살인범이 안 잡혀서 추가. 범인은 패킹 상태에 있다는 가설).
+
+    과부하 가설의 측정 형태:
+      edge:  잔차 눈금이 장부 끝(-8/+7)에 못 박힌 비율 — 장부 포화. 압력이 장부 용량을 넘으면
+             빚이 clamp로 소각되며 추적 실패 → 과부하의 직접 증거
+      rload: 장부 충전률 (mean|n| / 8) — 평소 얼마나 찼는가
+      flip:  직전 평가 이후 격자값이 뒤집힌 비율 — 격자 맥동 (exp26의 flip 포화 직접 측정)
+      q0:    0인 가중치 비율 — ternary 분포 붕괴 감시
+      ln_mean/ln_min, lmh_max, wte_max: fp32 면제영역 압력계 (3b 부검값과 비교용)
+    레이어당 언팩 임시 텐서는 수 MB라 학습 VRAM에 영향 없음.
+    """
+    from quantlib.packed import unpack_ternary, unpack_int4
+    edge_n = tot_n = q_zero = q_tot = flips = 0
+    abs_sum = 0.0
+    new_prev = []
+    with torch.no_grad():
+        if ef is not None:
+            for i, m in enumerate(ef.layers):
+                n = unpack_int4(m._pef_pr, m._pef_K)
+                edge_n += ((n <= -8) | (n >= 7)).sum().item()
+                abs_sum += n.abs().sum().item()
+                tot_n += n.numel()
+                q = unpack_ternary(m._pef_pq, m._pef_K)
+                q_zero += (q == 0).sum().item()
+                q_tot += q.numel()
+                if prev_pq is not None:
+                    qp = unpack_ternary(prev_pq[i], m._pef_K)
+                    flips += (q != qp).sum().item()
+                new_prev.append(m._pef_pq.clone())
+
+        ln_means = [p.mean().item() for n, p in model.named_parameters()
+                    if "ln" in n and n.endswith("weight") and p.ndim == 1]
+        params = dict(model.named_parameters())
+        quant_ok = tot_n > 0
+        vit = {
+            "edge": edge_n / tot_n if quant_ok else float("nan"),
+            "rload": (abs_sum / tot_n) / 8.0 if quant_ok else float("nan"),
+            "flip": (flips / q_tot) if prev_pq is not None and q_tot else float("nan"),
+            "q0": q_zero / q_tot if quant_ok else float("nan"),
+            "ln_mean": sum(ln_means) / len(ln_means),
+            "ln_min": min(ln_means),
+            "lmh_max": params["lm_head.weight"].abs().max().item(),
+            "wte_max": params["wte.weight"].abs().max().item(),
+            "vfloor": float("nan"),
+            "vfloor_lmh": float("nan"),
+        }
+        # v바닥 감시 — qv=0 좌표 비율. 점화 순간 포착용: 폭발 전에 바닥이 먼저 넓어지는가?
+        if opt is not None:
+            name_of = {p: n for n, p in model.named_parameters()}
+            vf_sum = vf_cnt = 0
+            for p, st in opt.state.items():
+                if "qv" in st:
+                    vf_sum += (st["qv"] == 0).sum().item()
+                    vf_cnt += st["qv"].numel()
+                    if name_of.get(p) == "lm_head.weight":
+                        vit["vfloor_lmh"] = (st["qv"] == 0).float().mean().item()
+            if vf_cnt:
+                vit["vfloor"] = vf_sum / vf_cnt
+    return vit, new_prev
+
+
 def save_packed_checkpoint(model, ef, opt, step, cfg, path):
     """패킹 상태 전체 저장 (수정 완료판)."""
     return _save_fixed(model, ef, opt, step, cfg, path)
@@ -86,6 +149,7 @@ def train(
     bin_path=None,
     seed=42,
     log_csv=None,
+    control_fp32=False,
 ):
     cfg = dict(d=d, n_layer=n_layer, seq_len=seq_len, batch_size=batch_size,
                steps=steps, vocab_size=vocab_size, seed=seed)
@@ -99,19 +163,52 @@ def train(
     set_seed(seed)
     data = TokenData(bin_path, seq_len)
     model = GPT(vocab_size, d, n_layer, block_size=seq_len)
-    convert_to_quant(model, exclude_names=frozenset({"lm_head"}), weight_bits=None)
+    if control_fp32:
+        # fp32 통제군 — 양자화 없음. LETO의 품질 비용을 재는 기준선.
+        # 같은 시드라서 초기 가중치·배치 순서까지 실험군과 일치.
+        ef = None
+    else:
+        convert_to_quant(model, exclude_names=frozenset({"lm_head"}), weight_bits=None)
     model = model.to(DEVICE)
-    ef = PackedEFState(model)
+    if not control_fp32:
+        ef = PackedEFState(model)
     n_params = sum(p.numel() for p in model.parameters())
-    opt = QAdam(model.parameters(), lr=lr, weight_decay=0.1, state_bits=8, stochastic=True)
-    print(f"[{run_name}] {n_params/1e6:.1f}M params | lr {lr:.2e} | batch {batch_size}x{seq_len}", flush=True)
+    # weight decay 파라미터 그룹 분리 (GPT-2 관행): 2D+ 가중치만 decay, 1D(LN/bias)는 제외.
+    # shakedown1/2/3b는 LN에도 wd 0.1이 적용돼 gamma가 매 스텝 ×(1-lr·wd)로 기계적 붕괴 —
+    # 순수 decay만으로 step 45k면 gamma ~0.0001. LN 붕괴 → lm_head 팽창 압력의 구조적 원인.
+    decay_params, nodecay_params = [], []
+    for name, p in model.named_parameters():
+        (decay_params if p.ndim >= 2 else nodecay_params).append(p)
+    opt = QAdam(
+        [{"params": decay_params, "weight_decay": 0.1},
+         {"params": nodecay_params, "weight_decay": 0.0}],
+        lr=lr, state_bits=None if control_fp32 else 8, stochastic=True,
+    )
+    cfg["wd_split"] = "ndim>=2:0.1, 1D(LN/bias):0.0"
+    cfg["v_floor_quantum"] = 0.5
+    cfg["control_fp32"] = control_fp32
+    n_dec = sum(p.numel() for p in decay_params)
+    print(f"[{run_name}] {n_params/1e6:.1f}M params | lr {lr:.2e} | batch {batch_size}x{seq_len}"
+          f" | wd 0.1: {n_dec/1e6:.1f}M, wd 0.0: {(n_params-n_dec)/1e3:.0f}K", flush=True)
 
     tok_per_step = batch_size * seq_len
     t0 = time.time()
     tokens_seen = 0
+    def _save_ckpt(step, path):
+        if ef is not None:
+            save_packed_checkpoint(model, ef, opt, step, cfg, path)
+        else:
+            # fp32 통제군: 패킹 상태가 없으니 파라미터+옵티마이저만
+            torch.save({"step": step, "config": cfg,
+                        "fp32": {n: p.detach().cpu() for n, p in model.named_parameters()},
+                        "opt_state": opt.state_dict()}, path)
+
+    prev_pq = None
     with open(log_csv, "w", newline="") as f:
         writer = csv.writer(f)
-        writer.writerow(["step", "train_loss", "val_loss", "tok_per_s", "elapsed_s"])
+        writer.writerow(["step", "train_loss", "val_loss", "tok_per_s", "elapsed_s",
+                         "edge", "rload", "flip", "q0", "ln_mean", "ln_min", "lmh_max", "wte_max",
+                         "vfloor", "vfloor_lmh"])
 
         for step in range(1, steps + 1):
             # cosine decay with warmup (fp32 관행이 격자 세계에서도 통하는지는 실전 데이터가 답할 것)
@@ -130,22 +227,36 @@ def train(
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
-            ef.project(r_clamp=1.0, r_stochastic=True)
+            if ef is not None:
+                ef.project(r_clamp=1.0, r_stochastic=True)
             tokens_seen += tok_per_step
             lv = loss.item()
             if step > warmup and (lv != lv or lv > 15.0):
                 print(f"step {step}: 폭발 감지(loss {lv:.1f}) — 자동 중단", flush=True)
                 writer.writerow([step, f"{lv:.4f}", "EXPLODED", 0, int(time.time()-t0)])
+                f.flush()
+                # 사망 현장 통째 보존 — 죽은 직후의 패킹 상태를 부검할 수 있어야
+                # '범인을 못 찍은 채 세 번 죽는' 일이 반복되지 않는다
+                try:
+                    _save_ckpt(step, ckpt_dir / f"{run_name}_died.pt")
+                    print("사망 현장 체크포인트 저장 완료", flush=True)
+                except Exception as e:
+                    print("사망 체크포인트 저장 실패:", e, flush=True)
                 return model
 
             if step % eval_every == 0 or step == steps:
                 vl = evaluate(model, data, batch_size)
                 el = time.time() - t0
                 tps = tokens_seen / el
-                print(f"[{time.strftime('%H:%M:%S')}] step {step} | train {loss.item():.3f} | val {vl:.3f} | {tps/1e3:.1f}k tok/s", flush=True)
-                writer.writerow([step, f"{loss.item():.4f}", f"{vl:.4f}", int(tps), int(el)])
+                vit, prev_pq = measure_vitals(model, ef, prev_pq, opt)
+                print(f"[{time.strftime('%H:%M:%S')}] step {step} | train {loss.item():.3f} | val {vl:.3f} | {tps/1e3:.1f}k tok/s"
+                      f" | edge {vit['edge']*100:.2f}% flip {vit['flip']*100:.2f}% lmh {vit['lmh_max']:.1f} vf {vit['vfloor_lmh']*100:.1f}%", flush=True)
+                writer.writerow([step, f"{loss.item():.4f}", f"{vl:.4f}", int(tps), int(el),
+                                 f"{vit['edge']:.5f}", f"{vit['rload']:.4f}", f"{vit['flip']:.5f}", f"{vit['q0']:.4f}",
+                                 f"{vit['ln_mean']:.4f}", f"{vit['ln_min']:.4f}", f"{vit['lmh_max']:.3f}", f"{vit['wte_max']:.3f}",
+                                 f"{vit['vfloor']:.5f}", f"{vit['vfloor_lmh']:.5f}"])
                 f.flush()
-                save_packed_checkpoint(model, ef, opt, step, cfg, ckpt_dir / f"{run_name}_latest.pt")
+                _save_ckpt(step, ckpt_dir / f"{run_name}_latest.pt")
 
     # 마지막 생성 샘플
     model.eval()
@@ -170,9 +281,10 @@ if __name__ == "__main__":
     ap.add_argument("--steps", type=int, default=10000)
     ap.add_argument("--lr", type=float, default=None)
     ap.add_argument("--bin", default=None)
+    ap.add_argument("--control_fp32", action="store_true")
     args = ap.parse_args()
     train(run_name=args.run_name, d=args.d, n_layer=args.n_layer,
-          batch_size=args.batch_size, steps=args.steps, lr=args.lr, bin_path=args.bin)
+          batch_size=args.batch_size, steps=args.steps, lr=args.lr, bin_path=args.bin, control_fp32=args.control_fp32)
 
 
 def load_packed_checkpoint(model, ef, opt, path):

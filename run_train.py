@@ -13,6 +13,7 @@ if __name__ == "__main__":
     ap.add_argument("--batch_size", type=int, default=32)
     ap.add_argument("--steps", type=int, default=10000)
     ap.add_argument("--lr", type=float, default=None)
+    ap.add_argument("--control_fp32", action="store_true")
     args = ap.parse_args()
     train(run_name=args.run_name, d=args.d, n_layer=args.n_layer,
-          batch_size=args.batch_size, steps=args.steps, lr=args.lr)
+          batch_size=args.batch_size, steps=args.steps, lr=args.lr, control_fp32=args.control_fp32)

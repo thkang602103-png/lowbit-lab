@@ -30,15 +30,22 @@ class QAdam(Optimizer):
 
     def __init__(self, params, lr=3e-3, betas=(0.9, 0.999), eps=1e-8,
                  weight_decay=0.0, state_bits=None, stochastic=True,
-                 v_unsigned=True, v_deterministic=False):
+                 v_unsigned=True, v_deterministic=False, v_floor_quantum=0.5):
         """
         v_unsigned: sqrt(v)는 비음수이므로 unsigned 격자 사용 (공짜 +1bit 해상도)
         v_deterministic: True면 v만 deterministic rounding — v는 나눗셈의 분모라
             SR 노이즈가 증폭된다는 가설 검증용 (m은 stochastic 유지)
+        v_floor_quantum: sqrt(v) 복원 하한 (격자 눈금 단위). qv=0의 진짜 뜻은
+            '값이 0'이 아니라 '반 눈금 미만'인데 0으로 복원하면 분모가 eps(1e-8)까지
+            내려가 m/(sqrt(v)+eps)가 수만~수억 배로 폭주 — Adam의 업데이트 크기 상한을
+            위반하는 유일한 경로 (shakedown3b/3c의 lm_head 열폭주: 148스텝에 400배는
+            정상 Adam으론 불가능). 반 눈금으로 복원하면 이 경로를 구조적으로 봉인.
+            None이면 복원 하한 없음 (통제용).
         """
         defaults = dict(lr=lr, betas=betas, eps=eps, weight_decay=weight_decay,
                         state_bits=state_bits, stochastic=stochastic,
-                        v_unsigned=v_unsigned, v_deterministic=v_deterministic)
+                        v_unsigned=v_unsigned, v_deterministic=v_deterministic,
+                        v_floor_quantum=v_floor_quantum)
         super().__init__(params, defaults)
 
     def _quantize_state(self, x: torch.Tensor, bits: int, stochastic: bool,
@@ -107,7 +114,12 @@ class QAdam(Optimizer):
                     # 격자에서 복원 — fp32는 어디까지나 transient scratch
                     m = state["qm"] * state["sm"]
                     # v는 sqrt(v) 형태로 저장되어 있음 — 제곱해 복원 (동적 범위 압축 + 음수 방지)
-                    v = (state["qv"] * state["sv"]) ** 2
+                    sqv = state["qv"] * state["sv"]
+                    vfq = group["v_floor_quantum"]
+                    if vfq is not None:
+                        # qv=0을 0이 아니라 반 눈금으로 복원 — 분모의 eps 붕괴 봉인
+                        sqv = torch.maximum(sqv, vfq * state["sv"])
+                    v = sqv ** 2
 
                 m.mul_(beta1).add_(g, alpha=1 - beta1)
                 v.mul_(beta2).addcmul_(g, g, value=1 - beta2)
