@@ -1,0 +1,45 @@
+[leto500m3e4] 475.6M params | lr 3.00e-04 | batch 16x256 | wd 0.1: 475.5M, wd 0.0: 105K
+C:\Users\강\Desktop\lowbit-lab\.venv\Lib\site-packages\triton\knobs.py:524: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[23:29:09] step 500 | train 6.676 | val 6.730 | 5.2k tok/s | edge 1.57% flip nan% lmh 0.1 vf 0.0%
+[23:40:17] step 1000 | train 6.306 | val 6.246 | 5.6k tok/s | edge 4.00% flip 20.56% lmh 0.1 vf 0.0%
+[23:53:17] step 1500 | train 5.958 | val 5.954 | 5.5k tok/s | edge 6.14% flip 24.02% lmh 0.1 vf 0.0%
+[00:05:14] step 2000 | train 5.790 | val 5.813 | 5.5k tok/s | edge 7.78% flip 25.69% lmh 0.2 vf 0.0%
+[00:19:43] step 2500 | train 5.546 | val 5.524 | 5.4k tok/s | edge 8.87% flip 25.77% lmh 0.2 vf 0.0%
+[00:33:53] step 3000 | train 5.346 | val 5.319 | 5.3k tok/s | edge 9.46% flip 24.95% lmh 0.3 vf 0.0%
+[00:44:12] step 3500 | train 5.249 | val 5.286 | 5.4k tok/s | edge 9.73% flip 23.98% lmh 0.3 vf 0.0%
+[00:54:32] step 4000 | train 4.990 | val 5.111 | 5.5k tok/s | edge 9.81% flip 23.11% lmh 0.3 vf 0.0%
+[01:04:54] step 4500 | train 5.075 | val 5.055 | 5.6k tok/s | edge 9.82% flip 22.40% lmh 0.3 vf 0.0%
+[01:12:10] step 5000 | train 5.019 | val 4.954 | 5.9k tok/s | edge 9.78% flip 21.81% lmh 0.3 vf 0.0%
+[01:19:22] step 5500 | train 5.003 | val 4.964 | 6.1k tok/s | edge 9.72% flip 21.27% lmh 0.3 vf 0.0%
+[01:26:35] step 6000 | train 4.852 | val 4.975 | 6.3k tok/s | edge 9.65% flip 20.77% lmh 0.3 vf 0.0%
+[01:33:48] step 6500 | train 4.914 | val 4.877 | 6.4k tok/s | edge 9.56% flip 20.27% lmh 0.3 vf 0.0%
+[01:41:02] step 7000 | train 4.757 | val 4.845 | 6.6k tok/s | edge 9.49% flip 19.84% lmh 0.3 vf 0.0%
+[01:48:14] step 7500 | train 4.882 | val 4.776 | 6.7k tok/s | edge 9.39% flip 19.33% lmh 0.3 vf 0.0%
+[01:55:28] step 8000 | train 4.702 | val 4.699 | 6.8k tok/s | edge 9.29% flip 18.87% lmh 0.3 vf 0.0%
+[02:02:40] step 8500 | train 4.753 | val 4.719 | 7.0k tok/s | edge 9.22% flip 18.37% lmh 0.3 vf 0.0%
+[02:09:53] step 9000 | train 4.628 | val 4.664 | 7.1k tok/s | edge 9.11% flip 17.83% lmh 0.3 vf 0.0%
+[02:17:06] step 9500 | train 4.742 | val 4.642 | 7.2k tok/s | edge 9.01% flip 17.26% lmh 0.3 vf 0.0%
+[02:24:20] step 10000 | train 4.691 | val 4.672 | 7.2k tok/s | edge 8.91% flip 16.72% lmh 0.3 vf 0.0%
+[02:34:10] step 10500 | train 4.575 | val 4.643 | 7.2k tok/s | edge 8.83% flip 16.12% lmh 0.3 vf 0.0%
+[02:46:33] step 11000 | train 4.534 | val 4.555 | 7.1k tok/s | edge 8.73% flip 15.55% lmh 0.3 vf 0.0%
+[02:54:04] step 11500 | train 4.484 | val 4.551 | 7.2k tok/s | edge 8.65% flip 14.96% lmh 0.3 vf 0.0%
+[03:01:18] step 12000 | train 4.536 | val 4.542 | 7.3k tok/s | edge 8.56% flip 14.34% lmh 0.3 vf 0.0%
+[03:08:31] step 12500 | train 4.505 | val 4.592 | 7.3k tok/s | edge 8.48% flip 13.71% lmh 0.3 vf 0.0%
+[03:15:44] step 13000 | train 4.510 | val 4.570 | 7.4k tok/s | edge 8.40% flip 13.08% lmh 0.3 vf 0.0%
+[03:22:55] step 13500 | train 4.325 | val 4.507 | 7.5k tok/s | edge 8.32% flip 12.45% lmh 0.3 vf 0.0%
+[03:30:08] step 14000 | train 4.422 | val 4.443 | 7.5k tok/s | edge 8.26% flip 11.83% lmh 0.3 vf 0.0%
+[03:37:21] step 14500 | train 4.395 | val 4.474 | 7.6k tok/s | edge 8.20% flip 11.22% lmh 0.3 vf 0.0%
+[03:44:35] step 15000 | train 4.386 | val 4.509 | 7.6k tok/s | edge 8.14% flip 10.62% lmh 0.3 vf 0.0%
+[03:51:48] step 15500 | train 4.335 | val 4.397 | 7.7k tok/s | edge 8.09% flip 10.04% lmh 0.3 vf 0.0%
+[03:59:02] step 16000 | train 4.530 | val 4.385 | 7.7k tok/s | edge 8.03% flip 9.47% lmh 0.3 vf 0.0%
+[04:06:14] step 16500 | train 4.347 | val 4.374 | 7.8k tok/s | edge 7.99% flip 8.96% lmh 0.3 vf 0.0%
+[04:13:27] step 17000 | train 4.421 | val 4.401 | 7.8k tok/s | edge 7.95% flip 8.47% lmh 0.3 vf 0.0%
+[04:20:40] step 17500 | train 4.225 | val 4.340 | 7.8k tok/s | edge 7.92% flip 8.04% lmh 0.3 vf 0.0%
+[04:27:53] step 18000 | train 4.376 | val 4.367 | 7.9k tok/s | edge 7.88% flip 7.65% lmh 0.3 vf 0.0%
+[04:35:06] step 18500 | train 4.394 | val 4.329 | 7.9k tok/s | edge 7.86% flip 7.34% lmh 0.3 vf 0.0%
+[04:42:18] step 19000 | train 4.363 | val 4.366 | 7.9k tok/s | edge 7.84% flip 7.09% lmh 0.3 vf 0.0%
+[04:49:30] step 19500 | train 4.529 | val 4.344 | 8.0k tok/s | edge 7.82% flip 6.92% lmh 0.3 vf 0.0%
+[04:56:44] step 20000 | train 4.242 | val 4.405 | 8.0k tok/s | edge 7.81% flip 6.84% lmh 0.3 vf 0.0%
+샘플: The year after Christmas I was a little frustrated by my parents who knew that the family was working on a new project and was unable to get a hold on the family of my parents.
+While I knew at first it all was a bit of a surprise. It's not an early season and I had a pretty clear understanding of th
