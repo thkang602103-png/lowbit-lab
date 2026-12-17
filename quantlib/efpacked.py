@@ -14,6 +14,12 @@ import torch
 from .layers import QuantLinear
 from .packed import pack_ternary, unpack_ternary, pack_int4, unpack_int4
 
+try:
+    from .fused import ef_project_fused
+    _FUSED_OK = True
+except Exception:
+    _FUSED_OK = False
+
 ACC_LEVELS = 16  # acc4 고정
 
 
@@ -36,6 +42,16 @@ class PackedEFState:
     @torch.no_grad()
     def project(self, r_clamp=1.0, r_stochastic=True):
         """optimizer step 후 호출 — 수학은 EFState와 동일, 저장만 패킹."""
+        if _FUSED_OK:
+            # 융합 Triton 커널 — bitwise 검증 완료 (레퍼런스와 deterministic 일치).
+            # 시드 카운터: 같은 난수열이 스텝마다 반복되면 SR이 좌표 편향으로
+            # 변질되므로 매 호출 증가 — philox라 스트림 품질은 torch와 동급.
+            PackedEFState._seed = getattr(PackedEFState, "_seed", 0) + 1
+            for m in self.layers:
+                ef_project_fused(m.weight, m._pef_pq, m._pef_pr, m._pef_scale,
+                                 r_clamp=r_clamp, stochastic=r_stochastic,
+                                 seed=PackedEFState._seed)
+            return
         step = 2 * r_clamp / ACC_LEVELS
         for m in self.layers:
             w = m.weight

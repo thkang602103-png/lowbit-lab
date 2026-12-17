@@ -1,0 +1,6 @@
+[leto500m] 475.6M params | lr 6.00e-04 | batch 16x256 | wd 0.1: 475.5M, wd 0.0: 105K
+[08:31:37] step 500 | train 6.532 | val 6.604 | 7.9k tok/s | edge 3.43% flip nan% lmh 0.2 vf 0.0%
+[08:40:15] step 1000 | train 6.116 | val 6.040 | 7.9k tok/s | edge 7.17% flip 30.08% lmh 0.2 vf 0.0%
+[08:48:53] step 1500 | train 5.767 | val 5.754 | 7.9k tok/s | edge 9.51% flip 32.60% lmh 0.3 vf 0.0%
+[09:00:43] step 2000 | train 5.629 | val 5.647 | 7.2k tok/s | edge 11.00% flip 33.29% lmh 0.3 vf 0.0%
+[09:12:41] step 2500 | train 5.406 | val 5.405 | 6.9k tok/s | edge 11.69% flip 33.18% lmh 0.4 vf 0.0%

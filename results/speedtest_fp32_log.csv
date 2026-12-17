@@ -1,0 +1,6 @@
+step,train_loss,val_loss,tok_per_s,elapsed_s,edge,rload,flip,q0,ln_mean,ln_min,lmh_max,wte_max,vfloor,vfloor_lmh
+20,8.7540,8.7309,1204,68,nan,nan,nan,nan,1.0001,1.0000,0.028,5.262,nan,nan
+40,7.7879,7.8699,1101,148,nan,nan,nan,nan,1.0001,1.0000,0.030,5.261,nan,nan
+60,7.5187,7.6800,1067,230,nan,nan,nan,nan,1.0002,0.9999,0.033,5.260,nan,nan
+80,7.5565,7.4105,1050,312,nan,nan,nan,nan,1.0001,0.9997,0.036,5.258,nan,nan
+100,7.2080,7.2801,1046,391,nan,nan,nan,nan,1.0001,0.9995,0.039,5.256,nan,nan

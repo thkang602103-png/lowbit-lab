@@ -150,9 +150,10 @@ def train(
     seed=42,
     log_csv=None,
     control_fp32=False,
+    grad_accum=1,
 ):
     cfg = dict(d=d, n_layer=n_layer, seq_len=seq_len, batch_size=batch_size,
-               steps=steps, vocab_size=vocab_size, seed=seed)
+               steps=steps, vocab_size=vocab_size, seed=seed, grad_accum=grad_accum)
     lr = lr if lr else 3.0 / d   # exp26 법칙: 경계 lr×d≈10 → 안전 마진 3배
     cfg["lr"] = lr
     bin_path = bin_path or ROOT / "data" / "fineweb.bin"
@@ -220,17 +221,21 @@ def train(
             for g in opt.param_groups:
                 g["lr"] = cur_lr
 
-            x, y = data.batch(batch_size)
-            with torch.autocast("cuda", dtype=torch.bfloat16):
-                _, loss = model(x, y)
+            # 그래디언트 누적 — 물리 배치는 메모리에 맞추고 유효 배치는 grad_accum배.
+            # 마이크로 배치 평균의 합은 큰 배치의 평균과 정확히 동일 (mean 손실이라 선형).
             opt.zero_grad()
-            loss.backward()
+            lv = 0.0
+            for _micro in range(grad_accum):
+                x, y = data.batch(batch_size)
+                with torch.autocast("cuda", dtype=torch.bfloat16):
+                    _, loss = model(x, y)
+                (loss / grad_accum).backward()
+                lv += loss.item() / grad_accum
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
             if ef is not None:
                 ef.project(r_clamp=1.0, r_stochastic=True)
-            tokens_seen += tok_per_step
-            lv = loss.item()
+            tokens_seen += tok_per_step * grad_accum
             if step > warmup and (lv != lv or lv > 15.0):
                 print(f"step {step}: 폭발 감지(loss {lv:.1f}) — 자동 중단", flush=True)
                 writer.writerow([step, f"{lv:.4f}", "EXPLODED", 0, int(time.time()-t0)])
@@ -249,9 +254,9 @@ def train(
                 el = time.time() - t0
                 tps = tokens_seen / el
                 vit, prev_pq = measure_vitals(model, ef, prev_pq, opt)
-                print(f"[{time.strftime('%H:%M:%S')}] step {step} | train {loss.item():.3f} | val {vl:.3f} | {tps/1e3:.1f}k tok/s"
+                print(f"[{time.strftime('%H:%M:%S')}] step {step} | train {lv:.3f} | val {vl:.3f} | {tps/1e3:.1f}k tok/s"
                       f" | edge {vit['edge']*100:.2f}% flip {vit['flip']*100:.2f}% lmh {vit['lmh_max']:.1f} vf {vit['vfloor_lmh']*100:.1f}%", flush=True)
-                writer.writerow([step, f"{loss.item():.4f}", f"{vl:.4f}", int(tps), int(el),
+                writer.writerow([step, f"{lv:.4f}", f"{vl:.4f}", int(tps), int(el),
                                  f"{vit['edge']:.5f}", f"{vit['rload']:.4f}", f"{vit['flip']:.5f}", f"{vit['q0']:.4f}",
                                  f"{vit['ln_mean']:.4f}", f"{vit['ln_min']:.4f}", f"{vit['lmh_max']:.3f}", f"{vit['wte_max']:.3f}",
                                  f"{vit['vfloor']:.5f}", f"{vit['vfloor_lmh']:.5f}"])

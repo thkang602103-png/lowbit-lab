@@ -1,2 +1,4 @@
 Wed Dec 16 15:54:56     2026: fp32ctrl6e4 exited, launching leto6e4
 Wed Dec 16 15:54:56     2026: leto6e4 launched
+Thu Dec 17 08:22:52     2026: fp32ctrl500m exited, launching leto500m
+Thu Dec 17 08:22:52     2026: leto500m launched

@@ -1,0 +1,45 @@
+[fp32ctrl500m] 475.6M params | lr 6.00e-04 | batch 8x256 | wd 0.1: 475.5M, wd 0.0: 105K
+[03:16:07] step 500 | train 6.504 | val 6.650 | 7.6k tok/s | edge nan% flip nan% lmh 0.1 vf nan%
+[03:25:16] step 1000 | train 6.888 | val 6.749 | 7.5k tok/s | edge nan% flip nan% lmh 0.2 vf nan%
+[03:34:18] step 1500 | train 6.872 | val 6.862 | 7.6k tok/s | edge nan% flip nan% lmh 0.2 vf nan%
+[03:42:45] step 2000 | train 6.783 | val 6.869 | 7.7k tok/s | edge nan% flip nan% lmh 0.2 vf nan%
+[03:50:26] step 2500 | train 6.927 | val 6.860 | 7.9k tok/s | edge nan% flip nan% lmh 0.2 vf nan%
+[03:58:13] step 3000 | train 6.749 | val 6.844 | 8.0k tok/s | edge nan% flip nan% lmh 0.2 vf nan%
+[04:05:59] step 3500 | train 6.835 | val 6.982 | 8.1k tok/s | edge nan% flip nan% lmh 0.2 vf nan%
+[04:13:45] step 4000 | train 6.838 | val 7.002 | 8.2k tok/s | edge nan% flip nan% lmh 0.2 vf nan%
+[04:21:34] step 4500 | train 7.019 | val 6.931 | 8.3k tok/s | edge nan% flip nan% lmh 0.3 vf nan%
+[04:29:17] step 5000 | train 6.806 | val 6.876 | 8.3k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[04:37:03] step 5500 | train 6.899 | val 6.877 | 8.4k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[04:44:46] step 6000 | train 7.024 | val 6.899 | 8.4k tok/s | edge nan% flip nan% lmh 0.5 vf nan%
+[04:52:30] step 6500 | train 6.909 | val 6.919 | 8.4k tok/s | edge nan% flip nan% lmh 0.5 vf nan%
+[05:00:18] step 7000 | train 6.848 | val 6.968 | 8.4k tok/s | edge nan% flip nan% lmh 0.5 vf nan%
+[05:08:08] step 7500 | train 6.938 | val 6.825 | 8.5k tok/s | edge nan% flip nan% lmh 0.5 vf nan%
+[05:15:55] step 8000 | train 6.960 | val 6.920 | 8.5k tok/s | edge nan% flip nan% lmh 0.5 vf nan%
+[05:23:40] step 8500 | train 6.933 | val 6.827 | 8.5k tok/s | edge nan% flip nan% lmh 0.5 vf nan%
+[05:31:22] step 9000 | train 6.743 | val 6.785 | 8.5k tok/s | edge nan% flip nan% lmh 0.5 vf nan%
+[05:39:09] step 9500 | train 6.663 | val 6.904 | 8.5k tok/s | edge nan% flip nan% lmh 0.5 vf nan%
+[05:46:50] step 10000 | train 6.718 | val 6.826 | 8.6k tok/s | edge nan% flip nan% lmh 0.5 vf nan%
+[05:54:36] step 10500 | train 6.810 | val 6.803 | 8.6k tok/s | edge nan% flip nan% lmh 0.5 vf nan%
+[06:02:21] step 11000 | train 6.739 | val 6.842 | 8.6k tok/s | edge nan% flip nan% lmh 0.5 vf nan%
+[06:10:07] step 11500 | train 6.791 | val 6.803 | 8.6k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[06:17:51] step 12000 | train 6.744 | val 6.761 | 8.6k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[06:25:39] step 12500 | train 6.740 | val 6.710 | 8.6k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[06:33:24] step 13000 | train 6.685 | val 6.785 | 8.6k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[06:41:10] step 13500 | train 6.639 | val 6.683 | 8.6k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[06:48:53] step 14000 | train 6.617 | val 6.662 | 8.6k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[06:56:39] step 14500 | train 6.825 | val 6.670 | 8.6k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[07:04:24] step 15000 | train 6.617 | val 6.566 | 8.6k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[07:12:09] step 15500 | train 6.608 | val 6.687 | 8.6k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[07:19:54] step 16000 | train 6.530 | val 6.707 | 8.6k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[07:27:39] step 16500 | train 6.775 | val 6.627 | 8.6k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[07:35:23] step 17000 | train 6.761 | val 6.637 | 8.7k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[07:43:11] step 17500 | train 6.457 | val 6.710 | 8.7k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[07:50:57] step 18000 | train 6.612 | val 6.703 | 8.7k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[07:58:45] step 18500 | train 6.644 | val 6.589 | 8.7k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[08:06:30] step 19000 | train 6.558 | val 6.648 | 8.7k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[08:14:16] step 19500 | train 6.459 | val 6.497 | 8.7k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[08:21:59] step 20000 | train 6.285 | val 6.666 | 8.7k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+샘플: The, and a third, including's own the other the, and I haven. I wanted is my with the way. You just about how a good of thiss story
+“I was a good in a little, and I am to keep the time it to get it can have an A in the house and he had that.
+But about her right the whole. The back after that.
+She’m 
