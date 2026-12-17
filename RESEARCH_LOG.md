@@ -647,3 +647,12 @@ shakedown3c(15648 step 폭발) 부검 + 살인 조건 재현으로 메커니즘 
 - 배치8에서는 fp32도 겨우 수용(10.6GB) — 통제 비교는 가능: fp32 마이크로8×누적4, LETO 마이크로16×누적2, 유효배치 동일.
 - 누적의 부수 효과: 옵티마이저 스텝 고정비용 분산으로 유효 처리량 상승 (fp32 ~12k, LETO ~7.7k tok/s)
 - 실험: fp32ctrl500m / leto500m 각 20k 스텝(164M 토큰) — 가격표의 스케일 의존성이 핵심 질문 (134M에서 0.49 → 500M에선?)
+
+### 커널 최적화 1차 — ef.project 융합 Triton 커널 완성
+- 진단: LETO의 지연은 matmul이 아니라 양자화 갱신의 eager elementwise 왕복(레이어당 ~25회 읽고쓰기)
+  — exp 시절 패킹 matmul 커널은 학습에 미사용이었고 행렬곱은 fp32와 동일한 cuBLAS였음
+- quantlib/fused.py: project 전체를 단일 커널로 융합 (패킹 읽기→갱신→재패킹→w 쓰기를 한 번에)
+- 검증: deterministic bitwise 100% 일치, 격자 불변조건 정확, SR은 300시행에서 편향 0.018(통계잡음 범위) — 수학 동일성 확정
+- torch.compile 프로브: Windows+triton 3.9에서 작동 확인, 소형 모델 1.27x — 최대 lever 후보
+- GPU 정체: RTX 4070 SUPER — bf16 실효 피크 대비 현재 32% 효율 (23.3 TFLOPS)
+- 성적표 측정은 leto500m 완주 후 (measure_speedup.sh) — 체인 재배열로 커널 우선

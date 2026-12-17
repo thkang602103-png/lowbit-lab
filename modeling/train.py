@@ -151,6 +151,7 @@ def train(
     log_csv=None,
     control_fp32=False,
     grad_accum=1,
+    use_compile=False,
 ):
     cfg = dict(d=d, n_layer=n_layer, seq_len=seq_len, batch_size=batch_size,
                steps=steps, vocab_size=vocab_size, seed=seed, grad_accum=grad_accum)
@@ -171,6 +172,10 @@ def train(
     else:
         convert_to_quant(model, exclude_names=frozenset({"lm_head"}), weight_bits=None)
     model = model.to(DEVICE)
+    if use_compile:
+        # torch.compile — eager의 elementwise 커널 남발을 융합해 tensor core 점유율을 올린다.
+        # 옵티마이저/패킹 경로는 그래프 밖이라 영향 없음 (compile은 forward/backward만).
+        model = torch.compile(model)
     if not control_fp32:
         ef = PackedEFState(model)
     n_params = sum(p.numel() for p in model.parameters())
