@@ -16,6 +16,9 @@ if __name__ == "__main__":
     ap.add_argument("--control_fp32", action="store_true")
     ap.add_argument("--grad_accum", type=int, default=1)
     ap.add_argument("--compile", action="store_true")
+    ap.add_argument("--no_bf16", action="store_true")
+    ap.add_argument("--ckpt", action="store_true")
     args = ap.parse_args()
     train(run_name=args.run_name, d=args.d, n_layer=args.n_layer,
-          batch_size=args.batch_size, steps=args.steps, lr=args.lr, control_fp32=args.control_fp32, grad_accum=args.grad_accum, use_compile=args.compile)
+          batch_size=args.batch_size, steps=args.steps, lr=args.lr, control_fp32=args.control_fp32, grad_accum=args.grad_accum, use_compile=args.compile,
+          bf16_scratch=not args.no_bf16, use_ckpt=args.ckpt)

@@ -28,7 +28,7 @@ class PackedEFState:
         self.layers = []
         for m in model.modules():
             if isinstance(m, QuantLinear):
-                scale = m.weight.detach().std(dim=-1, keepdim=True).clamp(min=1e-8).clone()
+                scale = m.weight.detach().float().std(dim=-1, keepdim=True).clamp(min=1e-8).clone()
                 with torch.no_grad():
                     q = torch.round(m.weight / scale).clamp(-1.0, 1.0)
                     m.weight.copy_(q * scale)

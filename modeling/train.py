@@ -152,6 +152,8 @@ def train(
     control_fp32=False,
     grad_accum=1,
     use_compile=False,
+    bf16_scratch=True,
+    use_ckpt=False,
 ):
     cfg = dict(d=d, n_layer=n_layer, seq_len=seq_len, batch_size=batch_size,
                steps=steps, vocab_size=vocab_size, seed=seed, grad_accum=grad_accum)
@@ -172,10 +174,21 @@ def train(
     else:
         convert_to_quant(model, exclude_names=frozenset({"lm_head"}), weight_bits=None)
     model = model.to(DEVICE)
+    if bf16_scratch and not control_fp32:
+        # 가중치 scratch를 bf16으로 — 순전파는 어차피 autocast bf16이라 품질 기여 제로,
+        # 가중치+그래디언트 메모리가 절반. 진짜 상태는 격자+장부에 있으므로
+        # scratch 정밀도 손실은 장부(SR 노이즈 0.125눈금)보다 30배 작은 ulp 노이즈.
+        # 트레이드: weight decay같은 초미세 변화는 bf16 반올림에 일부 손실 — 곡선 A/B로 판정.
+        from quantlib.layers import QuantLinear as _QL
+        for m in model.modules():
+            if isinstance(m, _QL):
+                m.weight = torch.nn.Parameter(m.weight.detach().to(torch.bfloat16), requires_grad=True)
     if use_compile:
         # torch.compile — eager의 elementwise 커널 남발을 융합해 tensor core 점유율을 올린다.
         # 옵티마이저/패킹 경로는 그래프 밖이라 영향 없음 (compile은 forward/backward만).
         model = torch.compile(model)
+    if use_ckpt:
+        model.use_ckpt = True   # activation checkpointing — 재계산 30% 비용으로 활성화 메모리 절약
     if not control_fp32:
         ef = PackedEFState(model)
     n_params = sum(p.numel() for p in model.parameters())
@@ -193,6 +206,8 @@ def train(
     cfg["wd_split"] = "ndim>=2:0.1, 1D(LN/bias):0.0"
     cfg["v_floor_quantum"] = 0.5
     cfg["control_fp32"] = control_fp32
+    cfg["bf16_scratch"] = bf16_scratch and not control_fp32
+    cfg["use_ckpt"] = use_ckpt
     n_dec = sum(p.numel() for p in decay_params)
     print(f"[{run_name}] {n_params/1e6:.1f}M params | lr {lr:.2e} | batch {batch_size}x{seq_len}"
           f" | wd 0.1: {n_dec/1e6:.1f}M, wd 0.0: {(n_params-n_dec)/1e3:.0f}K", flush=True)
@@ -274,7 +289,8 @@ def train(
         from tokenizers import Tokenizer
         tok = Tokenizer.from_file(str(ROOT / "data" / "tokenizer.json"))
         prompt = torch.tensor([tok.encode("The").ids], device=DEVICE)
-        out = model.generate(prompt, 100)
+        with torch.autocast("cuda", dtype=torch.bfloat16):
+            out = model.generate(prompt, 100)
         print("샘플:", tok.decode(out[0].tolist())[:300], flush=True)
     except Exception as e:
         print("샘플 생성 스킵:", e, flush=True)
