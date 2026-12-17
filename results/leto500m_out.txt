@@ -8,3 +8,38 @@
 [09:57:07] step 3500 | train 5.153 | val 5.181 | 5.1k tok/s | edge 11.88% flip 32.28% lmh 0.5 vf 0.0%
 [10:16:08] step 4000 | train 4.933 | val 5.057 | 4.8k tok/s | edge 11.77% flip 31.85% lmh 0.5 vf 0.0%
 [10:32:53] step 4500 | train 5.021 | val 5.016 | 4.7k tok/s | edge 11.68% flip 31.39% lmh 0.5 vf 0.0%
+[10:49:46] step 5000 | train 4.969 | val 4.912 | 4.7k tok/s | edge 11.53% flip 30.98% lmh 0.5 vf 0.0%
+[11:06:11] step 5500 | train 4.963 | val 4.938 | 4.6k tok/s | edge 11.37% flip 30.49% lmh 0.5 vf 0.0%
+[11:17:38] step 6000 | train 4.828 | val 4.929 | 4.7k tok/s | edge 11.20% flip 30.04% lmh 0.5 vf 0.0%
+[11:26:21] step 6500 | train 4.886 | val 4.839 | 4.8k tok/s | edge 11.05% flip 29.49% lmh 0.5 vf 0.0%
+[11:34:30] step 7000 | train 4.710 | val 4.803 | 5.0k tok/s | edge 10.90% flip 28.94% lmh 0.5 vf 0.0%
+[11:42:38] step 7500 | train 4.836 | val 4.737 | 5.1k tok/s | edge 10.70% flip 28.32% lmh 0.5 vf 0.0%
+[11:50:47] step 8000 | train 4.666 | val 4.644 | 5.3k tok/s | edge 10.53% flip 27.71% lmh 0.6 vf 0.0%
+[11:58:55] step 8500 | train 4.728 | val 4.688 | 5.4k tok/s | edge 10.46% flip 27.16% lmh 0.6 vf 0.0%
+[12:07:05] step 9000 | train 4.608 | val 4.658 | 5.5k tok/s | edge 10.20% flip 26.35% lmh 0.6 vf 0.0%
+[12:15:13] step 9500 | train 4.716 | val 4.613 | 5.6k tok/s | edge 10.04% flip 25.60% lmh 0.5 vf 0.0%
+[12:23:22] step 10000 | train 4.652 | val 4.640 | 5.7k tok/s | edge 9.87% flip 24.88% lmh 0.5 vf 0.0%
+[12:31:32] step 10500 | train 4.554 | val 4.630 | 5.8k tok/s | edge 9.73% flip 24.05% lmh 0.5 vf 0.0%
+[12:39:44] step 11000 | train 4.508 | val 4.522 | 5.9k tok/s | edge 9.55% flip 23.26% lmh 0.5 vf 0.0%
+[12:47:55] step 11500 | train 4.447 | val 4.525 | 5.9k tok/s | edge 9.40% flip 22.42% lmh 0.5 vf 0.0%
+[12:56:06] step 12000 | train 4.493 | val 4.514 | 6.0k tok/s | edge 9.23% flip 21.50% lmh 0.5 vf 0.0%
+[13:05:48] step 12500 | train 4.456 | val 4.537 | 6.0k tok/s | edge 9.09% flip 20.60% lmh 0.5 vf 0.0%
+[13:15:35] step 13000 | train 4.452 | val 4.520 | 6.1k tok/s | edge 8.95% flip 19.65% lmh 0.5 vf 0.0%
+[13:24:21] step 13500 | train 4.286 | val 4.462 | 6.1k tok/s | edge 8.80% flip 18.72% lmh 0.5 vf 0.0%
+[13:32:34] step 14000 | train 4.378 | val 4.397 | 6.2k tok/s | edge 8.68% flip 17.75% lmh 0.5 vf 0.0%
+[13:40:41] step 14500 | train 4.343 | val 4.424 | 6.2k tok/s | edge 8.55% flip 16.80% lmh 0.5 vf 0.0%
+[13:48:49] step 15000 | train 4.330 | val 4.458 | 6.3k tok/s | edge 8.44% flip 15.87% lmh 0.5 vf 0.0%
+[13:56:57] step 15500 | train 4.264 | val 4.328 | 6.3k tok/s | edge 8.33% flip 14.96% lmh 0.5 vf 0.0%
+[14:05:05] step 16000 | train 4.464 | val 4.320 | 6.4k tok/s | edge 8.23% flip 14.06% lmh 0.5 vf 0.0%
+[14:13:11] step 16500 | train 4.287 | val 4.292 | 6.4k tok/s | edge 8.14% flip 13.22% lmh 0.5 vf 0.0%
+[14:21:19] step 17000 | train 4.352 | val 4.338 | 6.5k tok/s | edge 8.06% flip 12.43% lmh 0.5 vf 0.0%
+[14:29:26] step 17500 | train 4.144 | val 4.261 | 6.5k tok/s | edge 7.99% flip 11.72% lmh 0.5 vf 0.0%
+[14:37:33] step 18000 | train 4.301 | val 4.272 | 6.6k tok/s | edge 7.94% flip 11.10% lmh 0.5 vf 0.0%
+[14:45:41] step 18500 | train 4.313 | val 4.247 | 6.6k tok/s | edge 7.89% flip 10.57% lmh 0.5 vf 0.0%
+[14:53:48] step 19000 | train 4.274 | val 4.271 | 6.6k tok/s | edge 7.85% flip 10.18% lmh 0.5 vf 0.0%
+[15:01:56] step 19500 | train 4.426 | val 4.246 | 6.7k tok/s | edge 7.82% flip 9.88% lmh 0.5 vf 0.0%
+[15:10:03] step 20000 | train 4.157 | val 4.316 | 6.7k tok/s | edge 7.80% flip 9.75% lmh 0.5 vf 0.0%
+샘플: The best new and best to do – and now – a full range of exciting new people who work hard at it.
+You can have the right choice – and you’ll have the right choice.
+You can’t run out of bounds for a mile!
+The most recent events have been, of course, at the best of times, at times. However, the average
