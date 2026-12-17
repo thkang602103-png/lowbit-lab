@@ -1,1 +1,6 @@
 === SPEEDUP MEASUREMENT Thu Dec 17 15:48:02     2026 ===
+BENCH fp32: 9022 tok/s | step 908ms | peakmem 10797MiB
+BENCH fp32 compile: 6774 tok/s | step 1209ms | peakmem 10454MiB
+BENCH leto: 6746 tok/s | step 1214ms | peakmem 10910MiB
+BENCH leto compile: 7403 tok/s | step 1107ms | peakmem 10159MiB
+=== DONE Thu Dec 17 15:52:14     2026 ===

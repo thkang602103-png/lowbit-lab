@@ -1,0 +1,43 @@
+[fp32ctrl500m3e4] 475.6M params | lr 3.00e-04 | batch 8x256 | wd 0.1: 475.5M, wd 0.0: 105K
+[16:02:30] step 500 | train 6.161 | val 6.339 | 7.7k tok/s | edge nan% flip nan% lmh 0.1 vf nan%
+[16:10:06] step 1000 | train 6.029 | val 5.937 | 8.3k tok/s | edge nan% flip nan% lmh 0.1 vf nan%
+[16:19:27] step 1500 | train 5.607 | val 5.623 | 7.9k tok/s | edge nan% flip nan% lmh 0.1 vf nan%
+[16:28:25] step 2000 | train 5.423 | val 5.488 | 7.8k tok/s | edge nan% flip nan% lmh 0.1 vf nan%
+[16:39:42] step 2500 | train 5.200 | val 5.276 | 7.4k tok/s | edge nan% flip nan% lmh 0.2 vf nan%
+[16:51:27] step 3000 | train 4.921 | val 5.092 | 7.1k tok/s | edge nan% flip nan% lmh 0.2 vf nan%
+[17:01:52] step 3500 | train 4.925 | val 5.058 | 7.0k tok/s | edge nan% flip nan% lmh 0.2 vf nan%
+[17:12:33] step 4000 | train 4.795 | val 4.935 | 6.9k tok/s | edge nan% flip nan% lmh 0.2 vf nan%
+[17:22:30] step 4500 | train 4.664 | val 4.790 | 6.9k tok/s | edge nan% flip nan% lmh 0.3 vf nan%
+[17:32:20] step 5000 | train 4.554 | val 4.653 | 6.9k tok/s | edge nan% flip nan% lmh 0.3 vf nan%
+[17:42:08] step 5500 | train 4.563 | val 4.689 | 6.9k tok/s | edge nan% flip nan% lmh 0.3 vf nan%
+[17:52:13] step 6000 | train 4.692 | val 4.563 | 6.9k tok/s | edge nan% flip nan% lmh 0.3 vf nan%
+[18:01:57] step 6500 | train 4.543 | val 4.569 | 6.9k tok/s | edge nan% flip nan% lmh 0.3 vf nan%
+[18:11:54] step 7000 | train 4.420 | val 4.570 | 6.9k tok/s | edge nan% flip nan% lmh 0.3 vf nan%
+[18:22:40] step 7500 | train 4.544 | val 4.450 | 6.9k tok/s | edge nan% flip nan% lmh 0.3 vf nan%
+[18:34:10] step 8000 | train 4.267 | val 4.514 | 6.8k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[18:44:40] step 8500 | train 4.497 | val 4.364 | 6.8k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[18:54:39] step 9000 | train 4.255 | val 4.292 | 6.8k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[19:05:16] step 9500 | train 4.193 | val 4.271 | 6.8k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[19:16:09] step 10000 | train 4.179 | val 4.294 | 6.7k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[19:26:43] step 10500 | train 4.182 | val 4.178 | 6.7k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[19:37:21] step 11000 | train 4.236 | val 4.377 | 6.7k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[19:48:16] step 11500 | train 4.072 | val 4.297 | 6.7k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[19:58:11] step 12000 | train 4.209 | val 4.179 | 6.7k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[20:07:52] step 12500 | train 4.152 | val 4.010 | 6.7k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[20:19:42] step 13000 | train 4.008 | val 4.146 | 6.7k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[20:30:32] step 13500 | train 4.087 | val 4.154 | 6.7k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[20:41:49] step 14000 | train 3.970 | val 4.056 | 6.6k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[20:53:15] step 14500 | train 4.141 | val 4.185 | 6.6k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[21:07:13] step 15000 | train 3.990 | val 3.987 | 6.5k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[21:19:28] step 15500 | train 4.043 | val 4.089 | 6.5k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[21:29:02] step 16000 | train 3.935 | val 4.037 | 6.5k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[21:40:09] step 16500 | train 4.131 | val 4.027 | 6.5k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[21:50:02] step 17000 | train 3.938 | val 4.024 | 6.5k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[22:00:53] step 17500 | train 3.701 | val 4.015 | 6.5k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[22:12:08] step 18000 | train 3.925 | val 4.063 | 6.5k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[22:24:04] step 18500 | train 3.890 | val 3.921 | 6.5k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[22:35:02] step 19000 | train 3.942 | val 4.084 | 6.5k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[22:45:59] step 19500 | train 3.990 | val 3.931 | 6.5k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+[22:58:15] step 20000 | train 3.801 | val 3.980 | 6.4k tok/s | edge nan% flip nan% lmh 0.4 vf nan%
+샘플: The site allows you to customize your website with the most upcycled pages available. It features four separate pages - full of images or videos which are all in one place.
+The page was designed by Michael J. Shurkova – who is the author of Uncategorised Land in the Sky and has worked at The View Si
