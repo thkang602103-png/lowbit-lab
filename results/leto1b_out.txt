@@ -1,3 +1,36 @@
 [leto1b] 963.1M params | lr 6.00e-04 | batch 8x256 | wd 0.1: 962.9M, wd 0.0: 161K
 C:\Users\강\Desktop\lowbit-lab\.venv\Lib\site-packages\triton\knobs.py:524: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
   warn_once(FP_FUSION_DEFAULT_WARNING)
+[08:43:20] step 500 | train 6.637 | val 6.699 | 4.0k tok/s | edge 9.50% flip nan% lmh 0.1 vf 0.0%
+[09:15:44] step 1000 | train 6.158 | val 6.147 | 2.8k tok/s | edge 15.78% flip 26.90% lmh 0.2 vf 0.0%
+[09:46:59] step 1500 | train 5.948 | val 5.987 | 2.5k tok/s | edge 16.51% flip 26.37% lmh 0.4 vf 0.0%
+[10:16:43] step 2000 | train 5.544 | val 5.717 | 2.5k tok/s | edge 16.33% flip 26.75% lmh 0.4 vf 0.0%
+[10:48:08] step 2500 | train 5.587 | val 5.730 | 2.4k tok/s | edge 16.02% flip 27.79% lmh 0.5 vf 0.0%
+[11:19:13] step 3000 | train 5.462 | val 5.417 | 2.4k tok/s | edge 15.76% flip 28.74% lmh 0.5 vf 0.0%
+[11:36:34] step 3500 | train 5.404 | val 5.253 | 2.5k tok/s | edge 15.41% flip 29.68% lmh 0.6 vf 0.0%
+[11:52:01] step 4000 | train 5.358 | val 5.227 | 2.7k tok/s | edge 15.16% flip 30.42% lmh 0.7 vf 0.0%
+[12:07:25] step 4500 | train 5.115 | val 5.027 | 2.8k tok/s | edge 14.95% flip 31.08% lmh 0.7 vf 0.0%
+[12:22:47] step 5000 | train 4.987 | val 4.953 | 2.9k tok/s | edge 14.88% flip 31.53% lmh 0.8 vf 0.0%
+[12:38:10] step 5500 | train 4.950 | val 4.979 | 3.0k tok/s | edge 14.94% flip 31.75% lmh 0.8 vf 0.0%
+[12:53:32] step 6000 | train 4.999 | val 4.824 | 3.1k tok/s | edge 15.04% flip 31.89% lmh 0.9 vf 0.0%
+[13:08:54] step 6500 | train 4.870 | val 4.869 | 3.1k tok/s | edge 15.20% flip 31.39% lmh 0.9 vf 0.0%
+[13:24:16] step 7000 | train 4.729 | val 4.841 | 3.2k tok/s | edge 15.38% flip 30.79% lmh 0.9 vf 0.0%
+[13:39:38] step 7500 | train 4.672 | val 4.777 | 3.3k tok/s | edge 15.54% flip 30.09% lmh 0.8 vf 0.0%
+[14:09:07] step 8000 | train 4.729 | val 4.737 | 3.2k tok/s | edge 15.74% flip 29.37% lmh 0.8 vf 0.0%
+[14:31:46] step 8500 | train 4.663 | val 4.775 | 3.2k tok/s | edge 15.98% flip 28.48% lmh 0.8 vf 0.0%
+[15:00:39] step 9000 | train 4.687 | val 4.626 | 3.1k tok/s | edge 16.27% flip 27.66% lmh 0.8 vf 0.0%
+[15:25:22] step 9500 | train 4.648 | val 4.639 | 3.1k tok/s | edge 16.60% flip 26.81% lmh 0.8 vf 0.0%
+[15:46:19] step 10000 | train 4.449 | val 4.613 | 3.1k tok/s | edge 16.98% flip 26.02% lmh 0.8 vf 0.0%
+[16:07:06] step 10500 | train 4.529 | val 4.600 | 3.1k tok/s | edge 17.43% flip 25.19% lmh 0.8 vf 0.0%
+[16:27:59] step 11000 | train 4.560 | val 4.538 | 3.1k tok/s | edge 17.97% flip 24.38% lmh 0.8 vf 0.0%
+[16:48:49] step 11500 | train 4.332 | val 4.577 | 3.1k tok/s | edge 18.55% flip 23.55% lmh 0.7 vf 0.0%
+[17:20:25] step 12000 | train 4.483 | val 4.464 | 3.1k tok/s | edge 19.25% flip 22.71% lmh 0.7 vf 0.0%
+[17:54:08] step 12500 | train 4.353 | val 4.531 | 3.0k tok/s | edge 20.04% flip 21.86% lmh 0.7 vf 0.0%
+[18:29:37] step 13000 | train 4.480 | val 4.452 | 2.9k tok/s | edge 20.92% flip 21.00% lmh 0.7 vf 0.0%
+[19:00:32] step 13500 | train 4.398 | val 4.414 | 2.9k tok/s | edge 21.90% flip 20.15% lmh 0.7 vf 0.0%
+[19:27:55] step 14000 | train 4.305 | val 4.291 | 2.9k tok/s | edge 22.94% flip 19.28% lmh 0.7 vf 0.0%
+[19:57:16] step 14500 | train 4.355 | val 4.360 | 2.9k tok/s | edge 24.11% flip 18.42% lmh 0.7 vf 0.0%
+[20:24:57] step 15000 | train 4.452 | val 4.317 | 2.8k tok/s | edge 25.43% flip 17.54% lmh 0.7 vf 0.0%
+[20:43:05] step 15500 | train 4.462 | val 4.377 | 2.9k tok/s | edge 26.92% flip 16.67% lmh 0.7 vf 0.0%
+[21:00:24] step 16000 | train 4.310 | val 4.307 | 2.9k tok/s | edge 28.49% flip 15.81% lmh 0.7 vf 0.0%
+[21:31:29] step 16500 | train 4.397 | val 4.423 | 2.9k tok/s | edge 30.23% flip 14.95% lmh 0.7 vf 0.0%
