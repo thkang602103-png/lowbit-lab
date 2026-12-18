@@ -18,7 +18,10 @@ if __name__ == "__main__":
     ap.add_argument("--compile", action="store_true")
     ap.add_argument("--no_bf16", action="store_true")
     ap.add_argument("--ckpt", action="store_true")
+    ap.add_argument("--muon", action="store_true")
+    ap.add_argument("--muon_lr", type=float, default=0.02)
     args = ap.parse_args()
     train(run_name=args.run_name, d=args.d, n_layer=args.n_layer,
           batch_size=args.batch_size, steps=args.steps, lr=args.lr, control_fp32=args.control_fp32, grad_accum=args.grad_accum, use_compile=args.compile,
-          bf16_scratch=not args.no_bf16, use_ckpt=args.ckpt)
+          bf16_scratch=not args.no_bf16, use_ckpt=args.ckpt,
+          use_muon=args.muon, muon_lr=args.muon_lr)

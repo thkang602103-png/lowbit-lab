@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from quantlib import convert_to_quant, set_seed
 from quantlib.efpacked import PackedEFState
-from quantlib.optim import QAdam
+from quantlib.optim import QAdam, QMuon
 from modeling.gpt import GPT
 
 DEVICE = torch.device("cuda")
@@ -154,6 +154,8 @@ def train(
     use_compile=False,
     bf16_scratch=True,
     use_ckpt=False,
+    use_muon=False,
+    muon_lr=0.02,
 ):
     cfg = dict(d=d, n_layer=n_layer, seq_len=seq_len, batch_size=batch_size,
                steps=steps, vocab_size=vocab_size, seed=seed, grad_accum=grad_accum)
@@ -196,18 +198,37 @@ def train(
     # shakedown1/2/3b는 LN에도 wd 0.1이 적용돼 gamma가 매 스텝 ×(1-lr·wd)로 기계적 붕괴 —
     # 순수 decay만으로 step 45k면 gamma ~0.0001. LN 붕괴 → lm_head 팽창 압력의 구조적 원인.
     decay_params, nodecay_params = [], []
+    muon_params = []
     for name, p in model.named_parameters():
-        (decay_params if p.ndim >= 2 else nodecay_params).append(p)
+        # Muon은 hidden 2D 행렬만 — 직교화는 행렬 업데이트에만 의미가 있다.
+        # 임베딩/헤드/LN은 Adam 계열에 남김 (modded-nanogpt·Kimi 관행과 동일).
+        if use_muon and name.startswith("blocks.") and p.ndim >= 2:
+            muon_params.append(p)
+        elif p.ndim >= 2:
+            decay_params.append(p)
+        else:
+            nodecay_params.append(p)
     opt = QAdam(
         [{"params": decay_params, "weight_decay": 0.1},
          {"params": nodecay_params, "weight_decay": 0.0}],
         lr=lr, state_bits=None if control_fp32 else 8, stochastic=True,
     )
+    # 복수 옵티마이저 운용 — 스케줄 형태는 공유하고 피크 lr만 각자.
+    opts, base_lrs = [opt], [lr]
+    if use_muon:
+        muon_opt = QMuon(
+            [{"params": muon_params, "weight_decay": 0.1}],
+            lr=muon_lr, state_bits=None if control_fp32 else 8, stochastic=True,
+        )
+        opts.append(muon_opt)
+        base_lrs.append(muon_lr)
     cfg["wd_split"] = "ndim>=2:0.1, 1D(LN/bias):0.0"
     cfg["v_floor_quantum"] = 0.5
     cfg["control_fp32"] = control_fp32
     cfg["bf16_scratch"] = bf16_scratch and not control_fp32
     cfg["use_ckpt"] = use_ckpt
+    cfg["use_muon"] = use_muon
+    cfg["muon_lr"] = muon_lr
     n_dec = sum(p.numel() for p in decay_params)
     print(f"[{run_name}] {n_params/1e6:.1f}M params | lr {lr:.2e} | batch {batch_size}x{seq_len}"
           f" | wd 0.1: {n_dec/1e6:.1f}M, wd 0.0: {(n_params-n_dec)/1e3:.0f}K", flush=True)
@@ -238,12 +259,15 @@ def train(
             else:
                 prog = (step - warmup) / max(1, steps - warmup)
                 cur_lr = lr * (0.1 + 0.9 * 0.5 * (1 + np.cos(np.pi * prog)))
-            for g in opt.param_groups:
-                g["lr"] = cur_lr
+            lr_factor = cur_lr / lr   # 스케줄 형태는 옵티마이저 공유, 피크만 각자
+            for o, blr in zip(opts, base_lrs):
+                for g in o.param_groups:
+                    g["lr"] = blr * lr_factor
 
             # 그래디언트 누적 — 물리 배치는 메모리에 맞추고 유효 배치는 grad_accum배.
             # 마이크로 배치 평균의 합은 큰 배치의 평균과 정확히 동일 (mean 손실이라 선형).
-            opt.zero_grad()
+            for o in opts:
+                o.zero_grad()
             lv = 0.0
             for _micro in range(grad_accum):
                 x, y = data.batch(batch_size)
@@ -252,7 +276,8 @@ def train(
                 (loss / grad_accum).backward()
                 lv += loss.item() / grad_accum
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-            opt.step()
+            for o in opts:
+                o.step()
             if ef is not None:
                 ef.project(r_clamp=1.0, r_stochastic=True)
             tokens_seen += tok_per_step * grad_accum

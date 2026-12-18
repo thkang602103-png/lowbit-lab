@@ -145,6 +145,118 @@ class QAdam(Optimizer):
         return None
 
 
+def zeroth_power_via_newtonschulz5(G: torch.Tensor, steps: int = 5, eps: float = 1e-7):
+    """Newton-Schulz 반복으로 행렬을 근사 직교화 — Muon의 심장.
+
+    modded-nanogpt의 정준 구현. G를 U V^T (polar factor)에 가깝게 변형한다.
+    bf16에서 안정적으로 돌아가도록 계수가 설계돼 있고, wide 형태로 전치해
+    A = X X^T를 작은 쪽으로 만드는 것이 비용의 열쇠 (tall이면 16배 비쌈).
+    """
+    assert G.ndim == 2
+    a, b, c = (3.4445, -4.7750, 2.0315)
+    X = G.bfloat16()
+    transposed = False
+    if X.size(0) > X.size(1):
+        X = X.T
+        transposed = True
+    X = X / (X.norm() + eps)
+    for _ in range(steps):
+        A = X @ X.T
+        B = b * A + c * (A @ A)
+        X = a * X + B @ X
+    if transposed:
+        X = X.T
+    return X
+
+
+def quantize_state_tensor(x: torch.Tensor, bits: int, stochastic: bool,
+                          unsigned: bool = False):
+    """per-row absmax 스케일 저비트 양자화 — QAdam/QMuon 공용 기계.
+
+    QAdam._quantize_state와 동일한 수학. 재사용을 위해 모듈 레벨로 분리.
+    """
+    qmax = (2 ** bits - 1) if unsigned else (2 ** (bits - 1) - 1)
+    if x.ndim >= 2:
+        reduce_dims = tuple(d for d in range(x.ndim) if d != 0)
+        scale = (x.abs().amax(dim=reduce_dims, keepdim=True) / qmax).clamp(min=1e-12)
+    else:
+        scale = (x.abs().max() / qmax).clamp(min=1e-12)
+    xs = x / scale
+    q = _stochastic_round(xs) if stochastic else torch.round(xs)
+    q = q.clamp(0 if unsigned else -qmax, qmax)
+    return q, scale
+
+
+class QMuon(Optimizer):
+    """Muon (Momentum orthogonalized by Newton-Schulz) + 저비트 상태 옵션.
+
+    왜 Muon인가 — arXiv 2509.23106: AdamW는 second-moment 분모 때문에 선형 양자화에서
+    오차가 무한대로 발산함이 증명됐다 (우리의 v바닥 폭발 부검과 정확히 같은 메커니즘).
+    SGD-momentum/Muon은 오차가 유계. 상태도 모멘텀 하나뿐이라 양자화 회계가 절반.
+
+    state_bits=None이면 fp32 레퍼런스 Muon (통제용).
+    int8이면 모멘텀만 격자 저장 — 파라미터당 1바이트+스케일.
+
+    적용 대상은 hidden 2D 행렬만이어야 한다 (임베딩/헤드/1D는 Adam 계열로) —
+    직교화는 행렬의 업데이트에만 의미가 있기 때문 (modded-nanogpt 관행).
+    """
+
+    def __init__(self, params, lr=0.02, momentum=0.95, nesterov=True, ns_steps=5,
+                 weight_decay=0.0, state_bits=None, stochastic=True):
+        defaults = dict(lr=lr, momentum=momentum, nesterov=nesterov, ns_steps=ns_steps,
+                        weight_decay=weight_decay, state_bits=state_bits,
+                        stochastic=stochastic)
+        super().__init__(params, defaults)
+
+    @torch.no_grad()
+    def step(self, closure=None):
+        for group in self.param_groups:
+            lr = group["lr"]
+            beta = group["momentum"]
+            wd = group["weight_decay"]
+            bits = group["state_bits"]
+            stochastic = group["stochastic"]
+            nesterov = group["nesterov"]
+            ns_steps = group["ns_steps"]
+
+            for p in group["params"]:
+                if p.grad is None:
+                    continue
+                g = p.grad.float()
+                state = self.state[p]
+                if len(state) == 0:
+                    if bits is None:
+                        state["m"] = torch.zeros_like(p, dtype=torch.float32)
+                    else:
+                        state["qm"] = torch.zeros_like(p, dtype=torch.int8)
+                        state["sm"] = torch.zeros(1, device=p.device)
+
+                if bits is None:
+                    m = state["m"]
+                else:
+                    # 격자에서 복원 — fp32는 transient scratch (QAdam과 같은 회계 원칙)
+                    m = state["qm"].float() * state["sm"]
+
+                m.lerp_(g, 1 - beta)  # m = beta·m + (1-beta)·g
+
+                # nesterov: 현재 그래디언트와 모멘텀의 보간을 업데이트 원료로
+                u = torch.lerp(g, m, beta) if nesterov else m.clone()
+                o = zeroth_power_via_newtonschulz5(u, steps=ns_steps)
+                # 직교화된 행렬의 스펙트럴 노름은 1 — modded-nanogpt 정준 스케일링으로
+                # 행/열 비율에 따른 업데이트 크기 왜곡을 보정
+                o = o * max(1.0, p.size(0) / p.size(1)) ** 0.5
+
+                if wd != 0:
+                    p.mul_(1 - lr * wd)
+                p.add_(o.to(p.dtype), alpha=-lr)
+
+                if bits is not None:
+                    q, s = quantize_state_tensor(m, bits, stochastic)
+                    state["qm"] = q.to(torch.int8)
+                    state["sm"] = s
+        return None
+
+
 class PlainSGD(Optimizer):
     """상태 제로 옵티마이저 — 메모리 하한선 존재 증명용."""
 
